@@ -54,8 +54,10 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
     }
 
     private static float getBonus(LivingEntity living, RegistryObject<? extends TinkerEffect> effect, int level, float scale) {
-        // 25% boost per level at max
-        int effectLevel = effect.get().getLevel(living) + 1;
+        int effectLevel = 0;
+        if(living != null) {
+            effectLevel = TinkerEffect.getAmplifier(living, effect.get()) + 1;
+        }
         return level * effectLevel / scale;
     }
 
@@ -64,7 +66,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
         // 8 hits gets you to max, levels faster at higher levels
         if (!context.isExtraAttack() && context.isFullyCharged()) {
             LivingEntity attacker = context.getAttacker();
-            int effectLevel = Math.min(7, Utils.vibratingEffect.get().getLevel(attacker) + 1);
+            int effectLevel = Math.min(7, TinkerEffect.getAmplifier(attacker, Utils.vibratingEffect.get()) + 1);
             Utils.vibratingEffect.get().apply(attacker, 5 * 20, effectLevel, true);
             ModDataNBT persistentData = tool.getPersistentData();
             persistentData.putFloat(KEY, effectLevel + 1);
@@ -75,7 +77,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if (!world.isClientSide) {
             ModDataNBT persistentData = tool.getPersistentData();
-            if (Utils.vibratingEffect.get().getLevel(holder) == -1) {
+            if (TinkerEffect.getLevel(holder, Utils.vibratingEffect.get()) == 0) {
                 persistentData.remove(KEY);
             }
         }
@@ -89,7 +91,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
     @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter, Projectile projectile, @Nullable AbstractArrow arrow, ModDataNBT persistentData, boolean primary) {
         if (primary && (arrow == null || arrow.isCritArrow())) {
-            int effectLevel = Math.min(7, Utils.vibratingEffect.get().getLevel(shooter) + 1);
+            int effectLevel = Math.min(7, TinkerEffect.getAmplifier(shooter, Utils.vibratingEffect.get()) + 1);
             Utils.vibratingEffect.get().apply(shooter, 5 * 20, effectLevel, true);
             if (arrow != null) {
                 arrow.setKnockback((int) (1 + getBonus(shooter, Utils.vibratingEffect, modifier.getLevel(), 8f)));
@@ -100,7 +102,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
     @Override
     public float modifyStat(IToolStackView tool, ModifierEntry modifier, LivingEntity living, FloatToolStat stat, float baseValue, float multiplier) {
         if (stat == ToolStats.DRAW_SPEED) {
-            return baseValue - 0.1f * Utils.vibratingEffect.get().getLevel(living);
+            return baseValue - 0.1f * TinkerEffect.getLevel(living, Utils.vibratingEffect.get());
         }
         return baseValue;
     }
@@ -128,7 +130,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
                     TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.vibrating.knockback"), bonus, tooltip);
                 } else {
                     TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.vibrating.punch"), bonus, tooltip);
-                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.DRAW_SPEED, TinkerTags.Items.RANGED, -0.1f * Utils.vibratingEffect.get().getLevel(player) / tool.getMultiplier(ToolStats.DRAW_SPEED), tooltip);
+                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.DRAW_SPEED, TinkerTags.Items.RANGED, -0.1f * TinkerEffect.getLevel(player, Utils.vibratingEffect.get()) / tool.getMultiplier(ToolStats.DRAW_SPEED), tooltip);
                 }
             }
         }

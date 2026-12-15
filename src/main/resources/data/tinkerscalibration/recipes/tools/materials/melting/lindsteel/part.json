@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:lindsteel",
-  "result": {
-    "fluid": "tinkerscalibration:moltenlindsteel",
-    "amount": 90
-  },
-  "temperature": 550
-}

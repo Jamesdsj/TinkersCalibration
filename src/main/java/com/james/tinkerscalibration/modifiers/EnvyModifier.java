@@ -49,6 +49,7 @@ import java.util.function.BiConsumer;
 
 public class EnvyModifier extends Modifier implements TooltipModifierHook, AttributesModifierHook, InventoryTickModifierHook, MeleeHitModifierHook, ProjectileLaunchModifierHook, ProjectileHitModifierHook, ConditionalStatModifierHook {
     private final ResourceLocation KEY = new ResourceLocation(TinkersCalibration.MODID, "envy");
+
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.TOOLTIP, ModifierHooks.ATTRIBUTES, ModifierHooks.INVENTORY_TICK, ModifierHooks.MELEE_HIT, ModifierHooks.CONDITIONAL_STAT, ModifierHooks.PROJECTILE_HIT, ModifierHooks.PROJECTILE_LAUNCH);
@@ -61,7 +62,7 @@ public class EnvyModifier extends Modifier implements TooltipModifierHook, Attri
 
     private static float getBonus(LivingEntity living, RegistryObject<? extends TinkerEffect> effect, ModifierEntry modifier, float scale) {
         // 25% boost per level at max
-        int effectLevel = effect.get().getLevel(living) + 1;
+        int effectLevel = TinkerEffect.getAmplifier(living, effect.get()) + 1;
         return modifier.getLevel() * effectLevel / scale;
     }
 
@@ -70,7 +71,7 @@ public class EnvyModifier extends Modifier implements TooltipModifierHook, Attri
         LivingEntity target = context.getLivingTarget();
         if (target != null && !context.isExtraAttack() && context.isFullyCharged()) {
             LivingEntity attacker = context.getAttacker();
-            int effectLevel = Math.min(10, Utils.envyEffect.get().getLevel(attacker) + 1);
+            int effectLevel = Math.min(10, TinkerEffect.getAmplifier(attacker, Utils.envyEffect.get()) + 1);
             Utils.envyEffect.get().apply(attacker, 40, effectLevel, true);
             target.addEffect(makeSlownessEffect(effectLevel));
             ModDataNBT persistentData = tool.getPersistentData();
@@ -81,29 +82,28 @@ public class EnvyModifier extends Modifier implements TooltipModifierHook, Attri
     @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter, Projectile projectile, @Nullable AbstractArrow arrow, ModDataNBT persistentData, boolean primary) {
         if (primary && (arrow == null || arrow.isCritArrow())) {
-            int effectLevel = Math.min(10, Utils.envyEffect.get().getLevel(shooter) + 1);
+            int effectLevel = Math.min(10, TinkerEffect.getAmplifier(shooter, Utils.envyEffect.get()) + 1);
             Utils.envyEffect.get().apply(shooter, 40, effectLevel, true);
             persistentData.putFloat(KEY, persistentData.getFloat(KEY) + 1);
         }
     }
 
     @Override
-    public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
+    public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
         if (target != null && attacker != null && (!(projectile instanceof AbstractArrow arrow) || arrow.isCritArrow())) {
-            target.addEffect(makeSlownessEffect(Utils.envyEffect.get().getLevel(attacker)));
+            target.addEffect(makeSlownessEffect(TinkerEffect.getLevel(attacker, Utils.envyEffect.get())));
         }
         return false;
     }
 
     @Override
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (!world.isClientSide && holder.tickCount % 8 == 0 && holder.getUseItem() != stack && isSelected) {
+        if (!world.isClientSide && TinkerEffect.getLevel(holder, Utils.envyEffect.get()) == 0) {
             ModDataNBT persistentData = tool.getPersistentData();
-            if (Utils.envyEffect.get().getLevel(holder) == -1) {
-                persistentData.remove(KEY);
-            }
+            persistentData.remove(KEY);
         }
     }
+
     @Override
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
         if (slot == EquipmentSlot.MAINHAND && tool.hasTag(TinkerTags.Items.MELEE)) {
@@ -116,13 +116,14 @@ public class EnvyModifier extends Modifier implements TooltipModifierHook, Attri
 
     @Override
     public float modifyStat(IToolStackView tool, ModifierEntry modifier, LivingEntity living, FloatToolStat stat, float baseValue, float multiplier) {
-        return stat == ToolStats.DRAW_SPEED ? baseValue + getBonus(living, Utils.envyEffect, modifier, 16.0F) * tool.getMultiplier(ToolStats.DRAW_SPEED) : baseValue;
+        return stat == ToolStats.DRAW_SPEED ? baseValue * (1 + getBonus(living, Utils.envyEffect, modifier, 16.0F)) : baseValue;
     }
+
     @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
-        if (tool.hasTag(TinkerTags.Items.RANGED)) {
+        if (tool.hasTag(TinkerTags.Items.RANGED) && player != null) {
             if (tooltipKey == TooltipKey.SHIFT) {
-                TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.VELOCITY, TinkerTags.Items.RANGED, getBonus(player, Utils.envyEffect, modifier, 16.0F), tooltip);
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.envy.draw_speed"), getBonus(player, Utils.envyEffect, modifier, 16.0F), tooltip);
             }
         }
     }

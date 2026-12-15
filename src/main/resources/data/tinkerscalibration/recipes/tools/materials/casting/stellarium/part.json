@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenstellarium",
-    "amount": 90
-  },
-  "temperature": 1260,
-  "output": "tinkerscalibration:stellarium"
-}

@@ -28,6 +28,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 import static slimeknights.tconstruct.library.tools.stat.ToolStats.DRAW_SPEED;
+import static slimeknights.tconstruct.library.tools.stat.ToolStats.VELOCITY;
 
 public class PurgatoryModifier extends Modifier implements TooltipModifierHook, BreakSpeedModifierHook, MeleeDamageModifierHook, ConditionalStatModifierHook {
     public boolean isNetherDimension(Entity entity) {
@@ -51,7 +52,7 @@ public class PurgatoryModifier extends Modifier implements TooltipModifierHook, 
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP, ModifierHooks.MELEE_DAMAGE, ModifierHooks.CONDITIONAL_STAT);
+        hookBuilder.addHook(this, ModifierHooks.TOOLTIP, ModifierHooks.MELEE_DAMAGE, ModifierHooks.CONDITIONAL_STAT, ModifierHooks.BREAK_SPEED);
     }
     @Override
     public void onBreakSpeed(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull PlayerEvent.BreakSpeed event, @Nonnull Direction sideHit, boolean isEffective, float miningSpeedModifier) {
@@ -64,8 +65,8 @@ public class PurgatoryModifier extends Modifier implements TooltipModifierHook, 
     public float modifyStat(IToolStackView tool, ModifierEntry modifier, LivingEntity living, FloatToolStat stat, float baseValue, float multiplier) {
         int level = modifier.getLevel();
         if (isNetherDimension(living)) {
-            if (stat == DRAW_SPEED) {
-                return baseValue * 1.08f * level;
+            if (stat == VELOCITY) {
+                return baseValue * (1 + 0.08f * level);
             }
         }
         return baseValue;
@@ -75,8 +76,8 @@ public class PurgatoryModifier extends Modifier implements TooltipModifierHook, 
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         if (player != null) {
             if (isNetherDimension(player)) {
-                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.purgatory.attack_damage"), 0.08f * modifier.getLevel(), tooltip);
-                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.purgatory.mining_speed"), 0.08f * modifier.getLevel(), tooltip);
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.purgatory.attack_damage"), 0.08f * modifier.getLevel(), tooltip);
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.purgatory.mining_speed"), 0.08f * modifier.getLevel(), tooltip);
             }
         }
     }

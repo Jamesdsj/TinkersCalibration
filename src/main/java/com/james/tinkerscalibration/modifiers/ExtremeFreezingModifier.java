@@ -5,6 +5,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.NeutralMob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -36,14 +38,14 @@ public class ExtremeFreezingModifier extends Modifier implements MeleeHitModifie
         hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK, ModifierHooks.MELEE_HIT, ModifierHooks.PROJECTILE_HIT);
     }
     public static void freeze(LivingEntity center, int level) {
-        float range = 5 + 3 * level;
+        float range = 3 + 2 * level;
         List<Mob> ens = center.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(center.getX() - range, center.getY() - range, center.getZ() - range, center.getX() + range, center.getY() + range, center.getZ() + range));
         if (!ens.isEmpty())
             for (Mob en : ens) {
-                if (en == null) continue;
-                LivingEntity enlb = en;
-                enlb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
-                enlb.setTicksFrozen(85);
+                if (!en.isAlive() || en == center || en.isAlliedTo(center) || center.isAlliedTo(en)) continue;
+                if (!(en instanceof Enemy || (en instanceof NeutralMob n && n.isAngry()))) continue;
+                en.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                en.setTicksFrozen(en.getTicksRequiredToFreeze() + 85);
             }
     }
 
@@ -57,13 +59,14 @@ public class ExtremeFreezingModifier extends Modifier implements MeleeHitModifie
                 entity.getY() + RANDOM.nextDouble(),
                 entity.getZ() + RANDOM.nextDouble() - 0.5,
                 0.0D, 0.25D, 0.0D);
+
     }
 
     @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (isSelected) {
-            if (checkFreeze((Player) holder)) freeze(holder, modifier.getLevel());
-            if (checkParticle((Player) holder)) particle(holder);
+        if (isSelected && holder instanceof Player player && world.isClientSide) {
+            if (checkFreeze(player)) freeze(player, modifier.getLevel());
+            if (checkParticle(player)) particle(player);
         }
     }
 

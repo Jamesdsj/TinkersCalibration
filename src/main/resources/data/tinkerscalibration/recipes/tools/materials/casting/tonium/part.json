@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltentonium",
-    "amount": 90
-  },
-  "temperature": 1220,
-  "output": "tinkerscalibration:tonium"
-}

@@ -23,16 +23,16 @@ import javax.annotation.Nullable;
 
 public class WitherFlowModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
     private static MobEffectInstance makeWitherEffect(int level) {
-        return new MobEffectInstance(MobEffects.WITHER, 60 * level, level);
+        return new MobEffectInstance(MobEffects.WITHER, 60 * level, level - 1);
     }
-    private static MobEffectInstance makeWeeknessEffect(int level) {
-        return new MobEffectInstance(MobEffects.WEAKNESS, 60 * level, level);
+    private static MobEffectInstance makeWeaknessEffect(int level) {
+        return new MobEffectInstance(MobEffects.WEAKNESS, 60 * level, level - 1);
     }
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT);
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.PROJECTILE_HIT);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class WitherFlowModifier extends Modifier implements MeleeHitModifierHook
             LivingEntity attacker = context.getAttacker();
             if (target != null && target.isAlive()) {
                 int level = modifier.getLevel();
-                target.addEffect(makeWeeknessEffect(level));
+                target.addEffect(makeWeaknessEffect(level));
                 target.addEffect(makeWitherEffect(level));
                 ToolDamageUtil.damageAnimated(tool, 2 * level, attacker);
             }
@@ -52,7 +52,7 @@ public class WitherFlowModifier extends Modifier implements MeleeHitModifierHook
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (target != null && (!(projectile instanceof AbstractArrow arrow) || arrow.isCritArrow())) {
-            target.addEffect(makeWeeknessEffect(modifier.getLevel()));
+            target.addEffect(makeWeaknessEffect(modifier.getLevel()));
             target.addEffect(makeWitherEffect(modifier.getLevel()));
         }
         return false;

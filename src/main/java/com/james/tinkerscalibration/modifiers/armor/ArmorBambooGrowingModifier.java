@@ -24,48 +24,48 @@ public class ArmorBambooGrowingModifier extends Modifier {
         super();
         MinecraftForge.EVENT_BUS.addListener(ArmorBambooGrowingModifier::onUpdateApply);
     }
+
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addModule(new ArmorLevelModule(BAMBOO, false, null));
     }
+
     private static void onUpdateApply(LivingEvent.LivingTickEvent evt) {
         LivingEntity living = evt.getEntity();
-        if (!living.isSpectator()) {
+        if (!living.isSpectator() && !living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 8 == 0) {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
-                if (!living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 8 == 0) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
-                        int level = holder.get(BAMBOO, 0);
-                        if (level > 0) {
-                            int bonus = getBonus(living);
-                            if (context.getToolInSlot(EquipmentSlot.LEGS) instanceof ToolStack tool) {
-                                if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
-                                    ToolDamageUtil.repair(tool, bonus);
-                                }
+                living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    int level = holder.get(BAMBOO, 0);
+                    if (level > 0) {
+                        int bonus = getBonus(living);
+                        if (context.getToolInSlot(EquipmentSlot.LEGS) instanceof ToolStack tool) {
+                            if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
+                                ToolDamageUtil.repair(tool, bonus);
                             }
-                            if (context.getToolInSlot(EquipmentSlot.HEAD) instanceof ToolStack tool) {
-                                if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
-                                    ToolDamageUtil.repair(tool, bonus);
-                                }
-                            }
-                            if (context.getToolInSlot(EquipmentSlot.CHEST) instanceof ToolStack tool) {
-                                if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
-                                    ToolDamageUtil.repair(tool, bonus);
-                                }
-                            }
-                            if (context.getToolInSlot(EquipmentSlot.FEET) instanceof ToolStack tool) {
-                                if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
-                                    ToolDamageUtil.repair(tool, bonus);
-                                }
-                            }
-
                         }
-                    });
-                }
+                        if (context.getToolInSlot(EquipmentSlot.HEAD) instanceof ToolStack tool) {
+                            if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
+                                ToolDamageUtil.repair(tool, bonus);
+                            }
+                        }
+                        if (context.getToolInSlot(EquipmentSlot.CHEST) instanceof ToolStack tool) {
+                            if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
+                                ToolDamageUtil.repair(tool, bonus);
+                            }
+                        }
+                        if (context.getToolInSlot(EquipmentSlot.FEET) instanceof ToolStack tool) {
+                            if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
+                                ToolDamageUtil.repair(tool, bonus);
+                            }
+                        }
 
+                    }
+                });
             }
         }
     }
+
     private static int getBonus(LivingEntity living) {
         int bonus = 0;
         if (living.isEyeInFluid(FluidTags.WATER)) {

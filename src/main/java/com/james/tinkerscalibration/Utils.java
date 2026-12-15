@@ -1,36 +1,41 @@
 package com.james.tinkerscalibration;
 
 import com.james.tinkerscalibration.effect.*;
+import com.james.tinkerscalibration.library.DiamondDamageModifierRecipe;
+import com.james.tinkerscalibration.library.ExtraTraitModifierRecipe;
 import com.james.tinkerscalibration.library.SpaghettiModifierRecipe;
 import com.james.tinkerscalibration.modifiers.*;
+import com.james.tinkerscalibration.modifiers.compat.DiamondDamageModifier;
+import com.james.tinkerscalibration.modifiers.projectile.*;
 import com.james.tinkerscalibration.modifiers.rewrite.NecroticModifierRewrite;
 import com.james.tinkerscalibration.modifiers.rewrite.TastyModifierRewrite;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import slimeknights.mantle.recipe.helper.LoadableRecipeSerializer;
+import slimeknights.mantle.registration.deferred.EnumDeferredRegister;
 import slimeknights.mantle.registration.deferred.SynchronizedDeferredRegister;
 import slimeknights.tconstruct.common.TinkerEffect;
-import slimeknights.tconstruct.common.TinkerModule;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.modifiers.util.DynamicModifier;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
 import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
 import slimeknights.tconstruct.tools.modifiers.effect.NoMilkEffect;
 import slimeknights.tconstruct.tools.modifiers.traits.melee.LaceratingModifier;
-import slimeknights.tconstruct.tools.modifiers.upgrades.general.MagneticModifier;
 
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
 
-public class Utils extends TinkerModule {
+public class Utils{
     public static final String MOD_ID = "tinkerscalibration";
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, TinkersCalibration.MODID);
     public static ModifierDeferredRegister MODIFIERS = ModifierDeferredRegister.create(TinkersCalibration.MODID);
@@ -51,8 +56,6 @@ public class Utils extends TinkerModule {
     public static final MaterialId blazewood = createMaterial("blazewood");
     public static final MaterialId carminite = createMaterial("carminite");
     public static final MaterialId soulgold = createMaterial("soulgold");
-    public static final MaterialId andesitalloy = createMaterial("andesitalloy");
-    public static final MaterialId cupronickel = createMaterial("cupronickel");
     public static final MaterialId redmatter = createMaterial("redmatter");
     public static final MaterialId titanium = createMaterial("titanium");
     public static final MaterialId breashell = createMaterial("breashell");
@@ -61,17 +64,8 @@ public class Utils extends TinkerModule {
     public static final MaterialId emerald = createMaterial("emerald");
     public static final MaterialId jazz = createMaterial("jazz");
     public static final MaterialId netherite = createMaterial("netherite");
-    public static final MaterialId gnetherite = createMaterial("gnetherite");
-    public static final MaterialId bnetherite = createMaterial("bnetherite");
-    public static final MaterialId enetherite = createMaterial("enetherite");
-    public static final MaterialId wnetherite = createMaterial("wnetherite");
-    public static final MaterialId pnetherite = createMaterial("pnetherite");
-    public static final MaterialId snetherite = createMaterial("snetherite");
-    public static final MaterialId prnetherite = createMaterial("prnetherite");
-    public static final MaterialId fnetherite = createMaterial("fnetherite");
 
     public static final MaterialId diamond = createMaterial("diamond");
-    public static final MaterialId ironwood = createMaterial("ironwood");
     public static final MaterialId silicon = createMaterial("silicon");
     public static final MaterialId vinteum = createMaterial("vinteum");
     public static final MaterialId stellarium = createMaterial("stellarium");
@@ -83,33 +77,31 @@ public class Utils extends TinkerModule {
     public static final MaterialId oraclium = createMaterial("oraclium");
     public static final MaterialId steamium = createMaterial("steamium");
     public static final MaterialId grain = createMaterial("grain");
-    public static final MaterialId scale = createMaterial("scale");
-    public static final MaterialId brokenice = createMaterial("brokenice");
     public static final MaterialId corundum = createMaterial("corundum");
-    public static final MaterialId nitre = createMaterial("nitre");
-    public static final MaterialId icelandspar = createMaterial("icelandspar");
+     public static final MaterialId icelandspar = createMaterial("icelandspar");
     public static final MaterialId spinel = createMaterial("spinel");
     public static final MaterialId tourmaline = createMaterial("tourmaline");
-    //public static final MaterialId decurrium = createMaterial("decurrium");
-    public static final MaterialId moonstone = createMaterial("moonstone");
     public static final MaterialId topaz = createMaterial("topaz");
     public static final MaterialId lizanite = createMaterial("lizanite");
     public static final MaterialId prehnite = createMaterial("prehnite");
     public static final MaterialId vibrating_crystal = createMaterial("vibrating_crystal");
-    public static final MaterialId aventurine = createMaterial("aventurine");
     public static final MaterialId magiga = createMaterial("magiga");
-    public static final MaterialId treeroot = createMaterial("treeroot");
     public static final MaterialId tonium = createMaterial("tonium");
     public static final MaterialId gravity = createMaterial("gravity");
     public static final MaterialId memoryslime = createMaterial("memoryslime");
     public static final MaterialId darkmatter = createMaterial("darkmatter");
     public static final MaterialId alumite = createMaterial("alumite");
+    public static final MaterialId mushroom_iron = createMaterial("mushroom_iron");
+    public static final MaterialId rabbit_iron = createMaterial("rabbit_iron");
+    public static final MaterialId beetroot_iron = createMaterial("beetroot_iron");
+    protected static final EnumDeferredRegister<MobEffect> MOB_EFFECTS = new EnumDeferredRegister<>(Registries.MOB_EFFECT, TinkersCalibration.MODID);
 
     private static final IntFunction<Supplier<TinkerEffect>> MARKER_EFFECT = color -> () -> new NoMilkEffect(MobEffectCategory.BENEFICIAL, color, true);
     public static RegistryObject<TinkerEffect> impregnableEffect = MOB_EFFECTS.register("impregnable", MARKER_EFFECT.apply(0xDADBD2));
     public static RegistryObject<TinkerEffect> bloodthirstyEffect = MOB_EFFECTS.register("bloodthirsty", BloodThirstyEffect::new);
     public static RegistryObject<TinkerEffect> envyEffect = MOB_EFFECTS.register("envy", MARKER_EFFECT.apply(0x5A603E));
     public static RegistryObject<TinkerEffect> vibratingEffect = MOB_EFFECTS.register("vibrating", MARKER_EFFECT.apply(0xD7CB77));
+    public static RegistryObject<TinkerEffect> aftertasteEffect = MOB_EFFECTS.register("aftertaste", AfterTasteEffect::new);
     public static RegistryObject<TinkerEffect> vibratingArmorEffect = MOB_EFFECTS.register("vibrating_armor", MARKER_EFFECT.apply(0xD7CB77));
     public static RegistryObject<TinkerEffect> criticalspeedEffect = MOB_EFFECTS.register("criticalspeed", MARKER_EFFECT.apply(0xD7CB77));
     public static RegistryObject<TinkerEffect> bloodblastEffect = MOB_EFFECTS.register("bloodblast", MARKER_EFFECT.apply(0x8b0000));
@@ -164,15 +156,8 @@ public class Utils extends TinkerModule {
     public static StaticModifier<Modifier> welltrained = MODIFIERS.register("welltrained", WellTrainedModifier::new);
     public static StaticModifier<Modifier> blacksmith = MODIFIERS.register("blacksmith", BlacksmithModifier::new);
     public static StaticModifier<Modifier> brutekiller = MODIFIERS.register("brutekiller", BruteKillerModifier::new);
-    public static StaticModifier<Modifier> blazerite = MODIFIERS.register("blazerite", BlazeriteModifier::new);
-    public static StaticModifier<Modifier> witherite = MODIFIERS.register("witherite", WitheriteModifier::new);
-    public static StaticModifier<Modifier> phanterite = MODIFIERS.register("phanterite", PhanteriteModifier::new);
-    public static StaticModifier<Modifier> prismarite = MODIFIERS.register("prismarite", PrismariteModifier::new);
-    public static StaticModifier<Modifier> spiderite = MODIFIERS.register("spiderite", SpideriteModifier::new);
-    public static StaticModifier<Modifier> featherite = MODIFIERS.register("featherite", MagneticModifier::new);
     public static StaticModifier<Modifier> envy = MODIFIERS.register("envy", EnvyModifier::new);
     public static StaticModifier<Modifier> photovoltaic = MODIFIERS.register("photovoltaic", PhotovoltaicModifier::new);
-    public static StaticModifier<Modifier> enderite = MODIFIERS.register("enderite", EnderiteModifier::new);
     public static StaticModifier<Modifier> fire = MODIFIERS.register("fire", FireModifier::new);
     public static StaticModifier<Modifier> oxidelayer = MODIFIERS.register("oxidelayer", OxideLayerModifier::new);
     public static StaticModifier<Modifier> incandescent = MODIFIERS.register("incandescent", IncandescentModifier::new);
@@ -184,9 +169,6 @@ public class Utils extends TinkerModule {
     public static StaticModifier<Modifier> decoying = MODIFIERS.register("decoying", DecoyingModifier::new);
     public static StaticModifier<Modifier> degenerating = MODIFIERS.register("degenerating", DegeneratingModifier::new);
     public static StaticModifier<Modifier> hyper = MODIFIERS.register("hyper", HyperModifier::new);
-    public static StaticModifier<Modifier> icy = MODIFIERS.register("icy", IcyModifier::new);
-    public static StaticModifier<Modifier> infernalblazing = MODIFIERS.register("infernalblazing", InfernalBlazingModifier::new);
-    public static StaticModifier<Modifier> inky = MODIFIERS.register("inky", InkyModifier::new);
     public static StaticModifier<Modifier> peaceenergetic = MODIFIERS.register("peaceenergetic", PeaceEnergeticModifier::new);
     public static StaticModifier<Modifier> soluble = MODIFIERS.register("soluble", SolubleModifier::new);
     public static StaticModifier<Modifier> staminafocusing = MODIFIERS.register("staminafocusing", StaminaFocusingModifier::new);
@@ -204,8 +186,6 @@ public class Utils extends TinkerModule {
     public static StaticModifier<Modifier> gluttonic = MODIFIERS.register("gluttonic", GluttonicModifier::new);
     public static StaticModifier<Modifier> gorgeous = MODIFIERS.register("gorgeous", GorgeousModifier::new);
     public static StaticModifier<Modifier> hemolytic = MODIFIERS.register("hemolytic", HemolyticModifier::new);
-    public static StaticModifier<Modifier> inductance = MODIFIERS.register("inductance", InductanceModifier::new);
-    public static StaticModifier<Modifier> infiltrating = MODIFIERS.register("infiltrating", InfiltratingModifier::new);
     public static StaticModifier<Modifier> lionheart = MODIFIERS.register("lionheart", LionheartModifier::new);
     public static StaticModifier<Modifier> maiming = MODIFIERS.register("maiming", MaimingModifier::new);
     public static StaticModifier<Modifier> oracular = MODIFIERS.register("oracular", OracularModifier::new);
@@ -220,18 +200,34 @@ public class Utils extends TinkerModule {
     public static StaticModifier<Modifier> vegetate = MODIFIERS.register("vegetate", VegetateModifier::new);
     public static StaticModifier<Modifier> heavy = MODIFIERS.register("heavy", HeavyModifier::new);
     public static StaticModifier<Modifier> moonpower = MODIFIERS.register("moonpower", MoonPowerModifier::new);
-    public static StaticModifier<Modifier> criticalspeed = MODIFIERS.register("criticalspeed", CriticalSpeedModifier::new);
+    public static StaticModifier<Modifier> criticalspeed = MODIFIERS.register("critical_speed", CriticalSpeedModifier::new);
     public static StaticModifier<Modifier> mossmending = MODIFIERS.register("mossmending", MossyMendingModifier::new);
     public static StaticModifier<Modifier> arrogance = MODIFIERS.register("arrogance", ArroganceModifier::new);
     public static StaticModifier<Modifier> scorn = MODIFIERS.register("scorn", ScornModifier::new);
     public static StaticModifier<Modifier> lifeinspire = MODIFIERS.register("lifeinspire", LifeInspireModifier::new);
-    public static StaticModifier<Modifier> overshield = MODIFIERS.register("overshield", OvershieldModifier::new);
+    public static StaticModifier<Modifier> endspeed = MODIFIERS.register("end_speed", EndspeedModifier::new);
+    public static DynamicModifier hydrophilous_projectile = MODIFIERS.registerDynamic("hydrophilous_projectile");
+    public static DynamicModifier slash = MODIFIERS.registerDynamic("slash");
+    public static DynamicModifier stabbing = MODIFIERS.registerDynamic("stabbing");
+    public static DynamicModifier circulation_projectile = MODIFIERS.registerDynamic("circulation_projectile");
+    public static DynamicModifier keen_maxima = MODIFIERS.registerDynamic("keen_maxima");
+    public static DynamicModifier overshield = MODIFIERS.registerDynamic("overshield");
     public static StaticModifier<Modifier> overmemory = MODIFIERS.register("overmemory", OverslimeMemoryModifier::new);
+    public static StaticModifier<Modifier> patientpower = MODIFIERS.register("patient_power", PatientPowerModifier::new);
+    public static StaticModifier<Modifier> sharplikeglassproj = MODIFIERS.register("sharp_like_glass_projectile", SharpLikeGlassProjectileModifier::new);
+    public static StaticModifier<Modifier> igneousproj = MODIFIERS.register("igneous_projectile", IgneousProjectileModifier::new);
+    public static DynamicModifier purgatoryproj = MODIFIERS.registerDynamic("purgatory_projectile");
+    public static StaticModifier<Modifier> extra_trait = MODIFIERS.register("extra_trait", ExtraTraitModifier::new);
     public static StaticModifier<Modifier> globaltraveller = MODIFIERS.register("global_traveller", GlobalTravellerModifier::new);
     public static StaticModifier<Modifier> spaghetti = MODIFIERS.register("spaghetti", SpaghettiModifier::new);
     public static StaticModifier<Modifier> spaghetti2 = MODIFIERS.register("spaghetti2", Spaghetti2Modifier::new);
     public static StaticModifier<Modifier> spaghetti3 = MODIFIERS.register("spaghetti3", Spaghetti3Modifier::new);
+
+    public static StaticModifier<Modifier> diamond_damage = MODIFIERS.register("diamond_damage", DiamondDamageModifier::new);
+
     public static final RegistryObject<RecipeSerializer<SpaghettiModifierRecipe>> spaghettiSerializer;
+    public static final RegistryObject<RecipeSerializer<ExtraTraitModifierRecipe>> extraTraitSerializer;
+    public static final RegistryObject<RecipeSerializer<DiamondDamageModifierRecipe>> diamondSerializer;
     //public static StaticModifier<Modifier> continuingshoot = MODIFIERS.register("continuing_shoot", ContinuingShootModifier::new);
     public static final ModifierId ecological = id("ecological");
     public static final ModifierId scute = id("scute");
@@ -240,12 +236,11 @@ public class Utils extends TinkerModule {
     public static final ModifierId golderite = id("golderite_armor");
     public static StaticModifier<Modifier> glisten = MODIFIERS.register("glisten", GlistenModifier::new);
     public static StaticModifier<Modifier> arbalist = MODIFIERS.register("arbalist", ArbalistModifier::new);
-    private static IEventBus HymonArrow;
     //public static final RegistryObject<SimpleParticleType> birefringentParticle = PARTICLE_TYPES.register("birefringent", () -> new SimpleParticleType(false));
     static{
-        spaghettiSerializer = RECIPE_SERIALIZERS.register("spaghetti_modifier", () -> {
-            return LoadableRecipeSerializer.of(SpaghettiModifierRecipe.LOADER);
-        });
+        spaghettiSerializer = RECIPE_SERIALIZERS.register("spaghetti_modifier", () -> LoadableRecipeSerializer.of(SpaghettiModifierRecipe.LOADER));
+        extraTraitSerializer = RECIPE_SERIALIZERS.register("extra_trait", () -> LoadableRecipeSerializer.of(ExtraTraitModifierRecipe.LOADER));
+        diamondSerializer = RECIPE_SERIALIZERS.register("diamond_damage_modifier", () -> LoadableRecipeSerializer.of(DiamondDamageModifierRecipe.LOADER));
     }
     private static ModifierId id(String name) {
         return new ModifierId(TinkersCalibration.MODID, name);

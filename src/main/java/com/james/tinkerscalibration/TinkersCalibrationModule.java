@@ -14,6 +14,7 @@ public abstract class TinkersCalibrationModule {
 
     protected static final BlockDeferredRegisterExtension BLOCKS = new BlockDeferredRegisterExtension(TinkersCalibration.MODID);
 
+    @SuppressWarnings("removal")
     public static void initRegisters() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(bus);

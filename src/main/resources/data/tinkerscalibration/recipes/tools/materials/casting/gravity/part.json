@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltengravity",
-    "amount": 90
-  },
-  "temperature": 1200,
-  "output": "tinkerscalibration:gravity"
-}

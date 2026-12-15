@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenhorizonite",
-    "amount": 90
-  },
-  "temperature": 790,
-  "output": "tinkerscalibration:horizonite"
-}

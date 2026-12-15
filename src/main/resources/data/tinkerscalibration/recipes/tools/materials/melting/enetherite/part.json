@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:enetherite",
-  "result": {
-    "fluid": "tinkerscalibration:moltenenderite",
-    "amount": 90
-  },
-  "temperature": 1250
-}

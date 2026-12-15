@@ -40,7 +40,7 @@ public class ArmorImpregnableModifier extends Modifier implements ToolDamageModi
             int level = holder.get(IMPREGNABLE, 0);
             if (level > 0 && attacker != null) {
                 if (event.getAmount() != 0) {
-                    int effectLevel = Math.min(7, Utils.impregnableEffect.get().getLevel(living) + 1);
+                    int effectLevel = Math.min(7, TinkerEffect.getAmplifier(living, Utils.impregnableEffect.get()) + 1);
                     Utils.impregnableEffect.get().apply(living, 5 * 20, effectLevel, true);
                 }
             }
@@ -48,18 +48,21 @@ public class ArmorImpregnableModifier extends Modifier implements ToolDamageModi
     }
 
     private static float getBonus(LivingEntity living, RegistryObject<? extends TinkerEffect> effect, ModifierEntry modifier, float scale) {
-        int effectLevel = effect.get().getLevel(living) + 1;
+        int effectLevel = TinkerEffect.getLevel(living, effect.get()) + 1;
         return modifier.getLevel() * effectLevel / scale;
     }
     @Override
     public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, @Nullable LivingEntity holder) {
-        float bonus = getBonus(holder, Utils.impregnableEffect, modifier, 6);
-        int off = 0;
-        for (int i = 0; i < amount; i++) {
-            if (RANDOM.nextFloat() >= 1 / bonus) {
-                off++;
+        if(holder != null) {
+            float bonus = getBonus(holder, Utils.impregnableEffect, modifier, 6);
+            int off = 0;
+            for (int i = 0; i < amount; i++) {
+                if (RANDOM.nextFloat() >= 1 / bonus) {
+                    off++;
+                }
             }
+            return amount - off;
         }
-        return amount - off;
+        return amount;
     }
 }

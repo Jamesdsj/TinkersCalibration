@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "upgradednetherite:ender_upgraded_netherite_ingot"
-  },
-  "value": 1,
-  "needed": 1,
-  "material": "tinkerscalibration:enetherite"
-}

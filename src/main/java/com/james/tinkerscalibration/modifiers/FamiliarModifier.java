@@ -24,7 +24,7 @@ public class FamiliarModifier extends Modifier implements MeleeDamageModifierHoo
     public float getMeleeDamage(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull ToolAttackContext context, float baseDamage, float damage) {
         LivingEntity attacker = context.getPlayerAttacker();
         LivingEntity target = context.getLivingTarget();
-        if (attacker != null && attacker.getLastHurtMob() == target) {
+        if (attacker != null && attacker.getLastHurtMob() != null && attacker.getLastHurtMob() == target) {
             return (float) (damage * (1 + 0.25 * modifier.getLevel()));
         }
         return damage;
@@ -36,7 +36,7 @@ public class FamiliarModifier extends Modifier implements MeleeDamageModifierHoo
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (projectile instanceof AbstractArrow arrow) {
-            if (attacker != null && attacker.getLastHurtMob() == target) {
+            if (attacker != null && attacker.getLastHurtMob() != null && attacker.getLastHurtMob() == target) {
                 arrow.setBaseDamage(arrow.getBaseDamage() * (1 + 0.25 * modifier.getLevel()));
             }
 

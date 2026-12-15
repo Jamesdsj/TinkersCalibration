@@ -5,8 +5,9 @@ import com.james.tinkerscalibration.Utils;
 import com.james.tinkerscalibration.contents.TinkersCalibrationItems;
 import com.james.tinkerscalibration.modifiers.SpaghettiModifier;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -16,8 +17,6 @@ import slimeknights.mantle.data.loadable.common.IngredientLoadable;
 import slimeknights.mantle.data.loadable.field.ContextKey;
 import slimeknights.mantle.data.loadable.primitive.IntLoadable;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
-import slimeknights.mantle.util.RegistryHelper;
-import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.recipe.RecipeResult;
@@ -27,14 +26,13 @@ import slimeknights.tconstruct.library.recipe.modifiers.adding.IncrementalModifi
 import slimeknights.tconstruct.library.recipe.tinkerstation.IMutableTinkerStationContainer;
 import slimeknights.tconstruct.library.recipe.tinkerstation.ITinkerStationContainer;
 import slimeknights.tconstruct.library.recipe.tinkerstation.ITinkerStationRecipe;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.LazyToolStack;
+import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-
-import static slimeknights.tconstruct.library.recipe.modifiers.adding.IDisplayModifierRecipe.withModifiers;
 
 public class SpaghettiModifierRecipe implements ITinkerStationRecipe, IDisplayModifierRecipe {
   public static final RecordLoadable<SpaghettiModifierRecipe> LOADER = RecordLoadable.create(
@@ -138,9 +136,74 @@ public class SpaghettiModifierRecipe implements ITinkerStationRecipe, IDisplayMo
     return Utils.spaghettiSerializer.get();
   }
 
-  private static final ModifierEntry RESULT = new ModifierEntry(Utils.spaghetti, 1);
-  /** Cache of input and output tools for display */
-  private List<ItemStack> toolWithoutModifier, toolWithModifier = null;
+  /* JEI 展示 */
+
+  private ModifierEntry displayResult;
+  private List<ItemStack> displayTools;
+  private List<ItemStack> displayResultTools;
+
+  private boolean isSauceUpgrade() {
+    return restoreAmount > 640 && restoreAmount < 1000;
+  }
+
+  private boolean isMeatUpgrade() {
+    return restoreAmount >= 1000;
+  }
+
+  private int getResultLevel() {
+    if (isMeatUpgrade()) {
+      return 3;
+    }
+    if (isSauceUpgrade()) {
+      return 2;
+    }
+    return 1;
+  }
+
+  /**
+   * 构建 JEI 展示用的意大利面工具，按等级写入对应的隐藏等级修饰符与食用次数。
+   */
+  private ItemStack buildDisplayTool(int level, int uses) {
+    Item item = TinkersCalibrationItems.SPAGHETTI.get();
+    if (!(item instanceof IModifiable modifiable)) {
+      return ItemStack.EMPTY;
+    }
+    ToolStack tool = ToolStack.createTool(item, modifiable.getToolDefinition(), MaterialNBT.EMPTY);
+    if (level > 1) {
+      tool.addModifier(Utils.spaghetti.getId(), 1);
+      tool.addModifier(Utils.spaghetti2.getId(), 1);
+    }
+    if (level > 2) {
+      tool.addModifier(Utils.spaghetti.getId(), 1);
+      tool.addModifier(Utils.spaghetti3.getId(), 1);
+    }
+    tool.getPersistentData().putInt(KEY, uses);
+    return tool.createStack();
+  }
+
+  @Override
+  public ResourceLocation getRecipeId() {
+    return id;
+  }
+
+  @Override
+  public ModifierEntry getDisplayResult() {
+    if (displayResult == null) {
+      displayResult = new ModifierEntry(Utils.spaghetti, getResultLevel());
+    }
+    return displayResult;
+  }
+
+  @Override
+  public Component getVariant() {
+    if (isMeatUpgrade()) {
+      return Component.translatable("recipe.tconstruct.spaghetti.meat");
+    }
+    if (isSauceUpgrade()) {
+      return Component.translatable("recipe.tconstruct.spaghetti.sauce");
+    }
+    return Component.translatable("recipe.tconstruct.spaghetti.restore");
+  }
 
   @Override
   public int getInputCount() {
@@ -152,30 +215,86 @@ public class SpaghettiModifierRecipe implements ITinkerStationRecipe, IDisplayMo
     if (slot == 0) {
       return Arrays.asList(ingredient.getItems());
     }
-    return Collections.emptyList();
+    return List.of();
   }
+
+  private List<ItemStack> getDisplayTools() {
+    if (displayTools == null) {
+      if (isMeatUpgrade()) {
+        displayTools = List.of(buildDisplayTool(2, 100));
+      } else if (isSauceUpgrade()) {
+        displayTools = List.of(buildDisplayTool(1, 100));
+      } else {
+        // 小麦用于恢复食用次数，输入展示一个缺少少量次数的状态
+        int missing = Math.min(restoreAmount, 100);
+        displayTools = List.of(buildDisplayTool(1, 100 - missing));
+      }
+    }
+    return displayTools;
+  }
+
   @Override
   public List<ItemStack> getToolWithoutModifier() {
-    if (toolWithoutModifier == null) {
-      toolWithoutModifier = RegistryHelper.getTagValueStream(BuiltInRegistries.ITEM, TinkerTags.Items.DURABILITY).map(MAP_TOOL_FOR_RENDERING).toList();
-    }
-    return toolWithoutModifier;
+    return getDisplayTools();
   }
 
   @Override
   public List<ItemStack> getToolWithModifier() {
-    if (toolWithModifier == null) {
-      List<ModifierEntry> result = List.of(RESULT);
-      toolWithModifier = RegistryHelper.getTagValueStream(BuiltInRegistries.ITEM, TinkerTags.Items.DURABILITY)
-                                       .map(MAP_TOOL_FOR_RENDERING)
-                                       .map(stack -> withModifiers(stack, result, data -> data.putInt(KEY, restoreAmount)))
-                                       .toList();
+    if (displayResultTools == null) {
+      if (isMeatUpgrade()) {
+        displayResultTools = List.of(buildDisplayTool(3, 100));
+      } else if (isSauceUpgrade()) {
+        displayResultTools = List.of(buildDisplayTool(2, 100));
+      } else {
+        displayResultTools = List.of(buildDisplayTool(1, 100));
+      }
     }
-    return toolWithModifier;
+    return displayResultTools;
   }
 
   @Override
-  public ModifierEntry getDisplayResult() {
-    return RESULT;
+  public boolean isTool(ItemStack check) {
+    return check.is(TinkersCalibrationItems.SPAGHETTI.get());
   }
+
+  @Override
+  public RecipeResult<ItemStack> onFocused(ItemStack focus) {
+    if (!(focus.getItem() instanceof IModifiable)) {
+      return RecipeResult.pass();
+    }
+    ToolStack tool = ToolStack.from(focus);
+    int level = tool.getModifierLevel(Utils.spaghetti.get());
+    if (level <= 0) {
+      return RecipeResult.failure(Component.translatable("recipe.tconstruct.spaghetti.requires_spaghetti"));
+    }
+    if (isMeatUpgrade()) {
+      if (level != 2) {
+        return RecipeResult.failure(Component.translatable("recipe.tconstruct.spaghetti.requires_level", 2));
+      }
+      tool = tool.copy();
+      tool.addModifier(Utils.spaghetti.getId(), 1);
+      tool.addModifier(Utils.spaghetti3.getId(), 1);
+      tool.getPersistentData().putInt(KEY, 100);
+      return RecipeResult.success(tool.copyStack(focus));
+    }
+    if (isSauceUpgrade()) {
+      if (level != 1) {
+        return RecipeResult.failure(Component.translatable("recipe.tconstruct.spaghetti.requires_level", 1));
+      }
+      tool = tool.copy();
+      tool.addModifier(Utils.spaghetti.getId(), 1);
+      tool.addModifier(Utils.spaghetti2.getId(), 1);
+      tool.getPersistentData().putInt(KEY, 100);
+      return RecipeResult.success(tool.copyStack(focus));
+    }
+    // 小麦：仅恢复食用次数
+    int uses = tool.getPersistentData().getInt(KEY);
+    if (uses >= 100) {
+      return RecipeResult.failure(Component.translatable("recipe.tconstruct.spaghetti.full"));
+    }
+    tool = tool.copy();
+    tool.getPersistentData().putInt(KEY, Math.min(uses + restoreAmount, 100));
+    return RecipeResult.success(tool.copyStack(focus));
+  }
+
 }

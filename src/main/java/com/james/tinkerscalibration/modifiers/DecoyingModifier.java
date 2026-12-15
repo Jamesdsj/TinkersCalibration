@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
 
 public class DecoyingModifier extends Modifier implements BlockBreakModifierHook, MeleeHitModifierHook, ProjectileHitModifierHook {
     public void spawnAnimal(Level world, Entity entity, Entity summoner) {
-        world.addFreshEntity(entity);
         entity.moveTo(summoner.getX(), summoner.getY(), summoner.getZ());
+        world.addFreshEntity(entity);
     }
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
@@ -57,7 +57,7 @@ public class DecoyingModifier extends Modifier implements BlockBreakModifierHook
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         Level world = context.getAttacker().getCommandSenderWorld();
-        if (RANDOM.nextFloat() <= modifier.getLevel() * 0.2f && context.isFullyCharged()) {
+        if (RANDOM.nextFloat() <= modifier.getLevel() * 0.2f && context.isFullyCharged() && !context.isExtraAttack()) {
             spawn(world, context.getAttacker(), null);
         }
     }

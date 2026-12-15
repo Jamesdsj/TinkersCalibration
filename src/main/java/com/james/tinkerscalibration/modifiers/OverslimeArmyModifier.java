@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import slimeknights.mantle.client.TooltipKey;
+import slimeknights.tconstruct.common.TinkerModule;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -15,6 +16,7 @@ import slimeknights.tconstruct.library.modifiers.hook.build.ConditionalStatModif
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.mining.BreakSpeedModifierHook;
+import slimeknights.tconstruct.library.modifiers.modules.capacity.OverslimeModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -35,8 +37,8 @@ public class OverslimeArmyModifier extends Modifier implements TooltipModifierHo
 
     @Override
     public void onBreakSpeed(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull PlayerEvent.BreakSpeed event, @Nonnull Direction sideHit, boolean isEffective, float miningSpeedModifier) {
-        OverslimeModifier overslime = TinkerModifiers.overslime.get();
-        int current = overslime.getShield(tool);
+        OverslimeModule overslime = OverslimeModule.INSTANCE;
+        int current = overslime.getAmount(tool);
         if (current > 0) {
             event.setNewSpeed((float) (event.getNewSpeed() + Math.cbrt(current * tool.getMultiplier(ToolStats.MINING_SPEED))));
         }
@@ -73,12 +75,12 @@ public class OverslimeArmyModifier extends Modifier implements TooltipModifierHo
         int current = overslime.getShield(tool);
         boolean harvest = tool.hasTag(TinkerTags.Items.HARVEST);
         if (harvest || tool.hasTag(TinkerTags.Items.RANGED)) {
-            if (player != null && tooltipKey == TooltipKey.SHIFT) {
+            if (player != null && tooltipKey == TooltipKey.SHIFT && current > 0) {
                 if (harvest) {
-                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.ATTACK_DAMAGE, TinkerTags.Items.MELEE, (float) Math.cbrt(current), tooltip);
-                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.MINING_SPEED, TinkerTags.Items.HARVEST, (float) Math.cbrt(current), tooltip);
+                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.ATTACK_DAMAGE, TinkerTags.Items.MELEE, (float) Math.cbrt(current * tool.getMultiplier(ToolStats.ATTACK_DAMAGE)) / tool.getMultiplier(ToolStats.ATTACK_DAMAGE), tooltip);
+                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.MINING_SPEED, TinkerTags.Items.HARVEST, (float) Math.cbrt(current * tool.getMultiplier(ToolStats.MINING_SPEED)) / tool.getMultiplier(ToolStats.MINING_SPEED), tooltip);
                 } else {
-                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.DRAW_SPEED, TinkerTags.Items.RANGED, (float) Math.cbrt(current * 0.004), tooltip);
+                    TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.DRAW_SPEED, TinkerTags.Items.RANGED, (float) Math.cbrt(current * 0.004 * tool.getMultiplier(ToolStats.DRAW_SPEED)) / tool.getMultiplier(ToolStats.DRAW_SPEED), tooltip);
                 }
             }
         }

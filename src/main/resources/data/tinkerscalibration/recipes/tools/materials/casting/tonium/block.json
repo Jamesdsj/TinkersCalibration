@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_basin",
-  "fluid": {
-    "name": "tinkerscalibration:moltentonium",
-    "amount": 810
-  },
-  "result": "tinkerscalibration:tonium_block",
-  "cooling_time": 275
-}

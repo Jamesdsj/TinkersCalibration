@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "blue_skies:horizonite_block"
-  },
-  "value": 9,
-  "needed": 1,
-  "material": "tinkerscalibration:horizonite"
-}

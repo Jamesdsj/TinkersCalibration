@@ -1,7 +1,11 @@
 package com.james.tinkerscalibration.mixins;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -11,12 +15,16 @@ import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
+import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.List;
 
+import static slimeknights.tconstruct.library.tools.nbt.ToolStack.TAG_MODIFIERS;
+
 @Mixin(ToolStack.class)
-public class CreateToolMixin {
+public class CreateToolMixin{
+
 
     @Inject(method = "createTool", at = @At("RETURN"), remap = false, cancellable = true)
     private static void create(Item item, ToolDefinition definition, MaterialNBT materials, CallbackInfoReturnable<ToolStack> cir)
@@ -38,4 +46,6 @@ public class CreateToolMixin {
             return;
         }
     }
+
+
 }

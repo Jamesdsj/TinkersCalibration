@@ -16,6 +16,8 @@ public class MNAIntegration {
     public static StaticModifier<Modifier> purify = MODIFIERS.register("purify", PurifyModifier::new);
     public MNAIntegration() {
     }
+
+    @SuppressWarnings("removal")
     public static void Init() {
         MODIFIERS.register(FMLJavaModLoadingContext.get().getModEventBus());
     }

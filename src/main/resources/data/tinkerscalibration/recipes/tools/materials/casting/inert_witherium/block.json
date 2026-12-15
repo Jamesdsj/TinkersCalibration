@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_basin",
-  "fluid": {
-    "name": "tinkerscalibration:molteninertwitherium",
-    "amount": 810
-  },
-  "result": "tinkerscalibration:inert_witherium_block",
-  "cooling_time": 275
-}

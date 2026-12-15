@@ -12,10 +12,11 @@ import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
+import slimeknights.tconstruct.shared.TinkerEffects;
 import slimeknights.tconstruct.tools.TinkerModifiers;
 
 public class ArmorEnderferenceModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> ENDERFERENCE = TConstruct.createKey("heavy");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> ENDERFERENCE = TConstruct.createKey("enderference");
 
     public ArmorEnderferenceModifier() {
         super();
@@ -33,7 +34,7 @@ public class ArmorEnderferenceModifier extends Modifier {
             int level = holder.get(ENDERFERENCE, 0);
             if (level > 0 && attacker instanceof LivingEntity attackerl) {
                 if (event.getAmount() != 0) {
-                     attackerl.addEffect(new MobEffectInstance(TinkerModifiers.enderferenceEffect.get(), 60));
+                     attackerl.addEffect(new MobEffectInstance(TinkerEffects.enderference.get(), 60));
                 }
             }
         });

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenmagiga",
-    "amount": 90
-  },
-  "temperature": 1240,
-  "output": "tinkerscalibration:magiga"
-}

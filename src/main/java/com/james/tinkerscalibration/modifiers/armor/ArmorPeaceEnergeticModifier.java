@@ -25,21 +25,20 @@ public class ArmorPeaceEnergeticModifier extends Modifier {
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addModule(new ArmorLevelModule(PEACE, false, null));
     }
+
     private static void onUpdateApply(LivingEvent.LivingTickEvent evt) {
         LivingEntity living = evt.getEntity();
-        if (!living.isSpectator()) {
+        if (!living.isSpectator() && !living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 20 == 0) {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
-                if (!living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 20 == 0) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
-                        int level = holder.get(PEACE, 0);
-                        if (level > 0) {
-                            Vec3 motion = living.getDeltaMovement();
-                            if (motion.x() == 0 && motion.z() == 0)
-                                living.heal((float) level / 2);
-                        }
-                    });
-                }
+                living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    int level = holder.get(PEACE, 0);
+                    if (level > 0) {
+                        Vec3 motion = living.getDeltaMovement();
+                        if (Math.abs(Math.sqrt(motion.x * motion.x + motion.z * motion.z)) == 0)
+                            living.heal((float) level / 2);
+                    }
+                });
             }
         }
     }

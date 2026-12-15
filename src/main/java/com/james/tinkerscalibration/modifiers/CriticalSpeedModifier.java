@@ -12,6 +12,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import slimeknights.tconstruct.TConstruct;
+import slimeknights.tconstruct.common.TinkerEffect;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -36,7 +37,7 @@ public class CriticalSpeedModifier extends Modifier implements MeleeHitModifierH
         // 8 hits gets you to max, levels faster at higher levels
         if (!context.isExtraAttack() && context.isCritical()) {
             LivingEntity attacker = context.getAttacker();
-            int effectLevel = Math.min(7, Utils.criticalspeedEffect.get().getLevel(attacker) + 1);
+            int effectLevel = Math.min(7, TinkerEffect.getLevel(attacker, Utils.criticalspeedEffect.get()) + 1);
             Utils.criticalspeedEffect.get().apply(attacker, 5 * 20, effectLevel, false);
             ModDataNBT persistentData = tool.getPersistentData();
             persistentData.putFloat(KEY, effectLevel + 1);
@@ -47,7 +48,7 @@ public class CriticalSpeedModifier extends Modifier implements MeleeHitModifierH
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if (!world.isClientSide && holder.getUseItem() != stack && isSelected) {
             ModDataNBT persistentData = tool.getPersistentData();
-            if (Utils.criticalspeedEffect.get().getLevel(holder) == -1) {
+            if (TinkerEffect.getLevel(holder, Utils.criticalspeedEffect.get()) == -1) {
                 persistentData.remove(KEY);
             }
         }

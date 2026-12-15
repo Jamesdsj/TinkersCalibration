@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:steamium",
-  "result": {
-    "fluid": "tinkerscalibration:moltensteamium",
-    "amount": 90
-  },
-  "temperature": 1100
-}

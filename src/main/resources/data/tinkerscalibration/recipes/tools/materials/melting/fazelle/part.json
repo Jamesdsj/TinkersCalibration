@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:fazelle",
-  "result": {
-    "fluid": "tinkerscalibration:moltenfazelle",
-    "amount": 90
-  },
-  "temperature": 550
-}

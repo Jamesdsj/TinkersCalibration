@@ -63,7 +63,7 @@ public class BloodThirstyModifier extends Modifier implements MeleeHitModifierHo
      * Gets the bonus for the modifier
      */
     private static float getBonus(LivingEntity living, RegistryObject<? extends TinkerEffect> effect, int level, float scale) {
-        int effectLevel = effect.get().getLevel(living) + 1;
+        int effectLevel = TinkerEffect.getAmplifier(living, effect.get()) + 1;
         return level * effectLevel / scale;
     }
 
@@ -72,7 +72,7 @@ public class BloodThirstyModifier extends Modifier implements MeleeHitModifierHo
         // 8 hits gets you to max, levels faster at higher levels
         if (!context.isExtraAttack() && context.isFullyCharged()) {
             LivingEntity attacker = context.getAttacker();
-            int effectLevel = Math.min(7, Utils.bloodthirstyEffect.get().getLevel(attacker) + 1);
+            int effectLevel = Math.min(7, TinkerEffect.getAmplifier(attacker, Utils.bloodthirstyEffect.get()) + 1);
             Utils.bloodthirstyEffect.get().apply(attacker, 5 * 20, effectLevel, true);
             ModDataNBT persistentData = tool.getPersistentData();
             persistentData.putFloat(KEY, effectLevel + 1);
@@ -83,11 +83,13 @@ public class BloodThirstyModifier extends Modifier implements MeleeHitModifierHo
     public float modifyStat(IToolStackView tool, ModifierEntry modifier, LivingEntity living, FloatToolStat stat, float baseValue, float multiplier) {
         return stat == ToolStats.VELOCITY ? baseValue * (1 + getBonus(living, Utils.bloodthirstyEffect, modifier.getLevel(), 16.0F) * tool.getMultiplier(ToolStats.VELOCITY)) : baseValue;
     }
+
     @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter, Projectile projectile, @Nullable AbstractArrow arrow, ModDataNBT persistentData, boolean primary) {
+
         if (primary && (arrow == null || arrow.isCritArrow())) {
             // 16 arrows gets you to max
-            int effectLevel = Math.min(15, Utils.bloodthirstyEffect.get().getLevel(shooter) + 1);
+            int effectLevel = Math.min(15, TinkerEffect.getAmplifier(shooter, Utils.bloodthirstyEffect.get()) + 1);
             Utils.bloodthirstyEffect.get().apply(shooter, 5 * 20, effectLevel, true);
         }
     }
@@ -95,21 +97,20 @@ public class BloodThirstyModifier extends Modifier implements MeleeHitModifierHo
 
     @Override
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (!world.isClientSide && isSelected) {
+        if (!world.isClientSide && TinkerEffect.getLevel(holder, Utils.bloodthirstyEffect.get()) == 0) {
             ModDataNBT persistentData = tool.getPersistentData();
-            if (Utils.bloodthirstyEffect.get().getLevel(holder) == -1) {
-                persistentData.remove(KEY);
-            }
+            persistentData.remove(KEY);
         }
     }
 
     @Override
     public Component onRemoved(IToolStackView tool, Modifier modifier) {
-        tool.getPersistentData().remove(modifier.getId());
+        tool.getPersistentData().remove(KEY);
         return null;
     }
+
     @Override
-    public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute,AttributeModifier> consumer) {
+    public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
         if (slot == EquipmentSlot.MAINHAND) {
             double boost = tool.getPersistentData().getFloat(KEY) * modifier.getLevel() / 8f;
             if (boost != 0) {
@@ -117,13 +118,14 @@ public class BloodThirstyModifier extends Modifier implements MeleeHitModifierHo
             }
         }
     }
+
     @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         boolean harvest = tool.hasTag(TinkerTags.Items.HARVEST);
-        if (harvest || tool.hasTag(TinkerTags.Items.RANGED)) {
+        if ((harvest || tool.hasTag(TinkerTags.Items.RANGED)) && player != null) {
             float bonus = getBonus(player, Utils.bloodthirstyEffect, modifier.getLevel(), 16f);
-            if (player != null && tooltipKey == TooltipKey.SHIFT) {
-                if(!harvest){
+            if (tooltipKey == TooltipKey.SHIFT) {
+                if (!harvest) {
                     TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.VELOCITY, TinkerTags.Items.RANGED, bonus, tooltip);
                 }
             }

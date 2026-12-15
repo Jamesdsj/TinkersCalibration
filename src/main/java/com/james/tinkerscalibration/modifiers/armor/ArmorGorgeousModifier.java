@@ -19,8 +19,10 @@ public class ArmorGorgeousModifier extends Modifier implements ProtectionModifie
     public float getProtectionModifier(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull EquipmentContext context, @Nonnull EquipmentSlot slotType, DamageSource source, float modifierValue) {
         if (!source.is(DamageTypes.FELL_OUT_OF_WORLD)) {
             int percent = RANDOM.nextInt(0,modifier.getLevel());
-            modifierValue *= 1 + percent / 3f;
-            ToolDamageUtil.damageAnimated(tool, percent, context.getEntity());
+            if (percent > 0) {
+                modifierValue += Math.min(percent, 4);
+                ToolDamageUtil.damageAnimated(tool, percent, context.getEntity());
+            }
         }
 
         return modifierValue;

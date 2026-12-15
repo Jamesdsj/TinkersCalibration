@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "tinkerscalibration:halleium_ingot"
-  },
-  "value": 1,
-  "needed": 1,
-  "material": "tinkerscalibration:halleium"
-}

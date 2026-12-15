@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenhymon",
-    "amount": 90
-  },
-  "temperature": 550,
-  "output": "tinkerscalibration:hymon"
-}

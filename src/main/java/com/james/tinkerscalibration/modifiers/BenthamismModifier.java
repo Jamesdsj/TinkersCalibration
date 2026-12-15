@@ -50,10 +50,6 @@ public class BenthamismModifier extends Modifier implements ProcessLootModifierH
         if (tool != null) {
             level = tool.getModifierLevel(this);
         }
-        tool = getHeldTool(event.getPlayer(), EquipmentSlot.LEGS);
-        if (tool != null) {
-            level += tool.getModifierLevel(this);
-        }
         if (level > 0) {
             event.setExpToDrop(boost(event.getExpToDrop(), level));
         }
@@ -92,11 +88,8 @@ public class BenthamismModifier extends Modifier implements ProcessLootModifierH
         Iterator<ItemStack> iterator = generatedLoot.iterator();
         int level = modifier.getLevel();
         while (iterator.hasNext()) {
-            if (RANDOM.nextFloat() <= 0.2f * level) {
-                ItemStack stack = iterator.next();
-                stack.getItem();
-                iterator.remove();
-            }
+            iterator.next();
+            if (RANDOM.nextFloat() <= 0.2f * level) iterator.remove();
         }
     }
 }

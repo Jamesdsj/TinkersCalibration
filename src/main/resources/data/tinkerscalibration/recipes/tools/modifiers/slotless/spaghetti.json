@@ -1,7 +1,0 @@
-{
-  "type": "tinkerscalibration:spaghetti_modifier",
-  "ingredient": {
-    "item": "minecraft:wheat"
-  },
-  "restore_amount": 2
-}

@@ -19,14 +19,14 @@ public class GobberBlessNetherModifier extends Modifier implements ToolStatsModi
     }
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
-        ToolStats.DRAW_SPEED.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.MINING_SPEED.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.DURABILITY.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.ATTACK_SPEED.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.ATTACK_DAMAGE.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.VELOCITY.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.ACCURACY.multiply(builder, 1 + 0.15 * modifier.getLevel());
-        ToolStats.PROJECTILE_DAMAGE.multiply(builder, 1 + 0.15 * modifier.getLevel());
+        ToolStats.DRAW_SPEED.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.MINING_SPEED.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.DURABILITY.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.ATTACK_SPEED.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.ATTACK_DAMAGE.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.VELOCITY.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.ACCURACY.multiply(builder, 1 + 0.2 * modifier.getLevel());
+        ToolStats.PROJECTILE_DAMAGE.multiply(builder, 1 + 0.2 * modifier.getLevel());
         ToolStats.ARMOR.multiply(builder, 1 + 0.3 * modifier.getLevel());
         ToolStats.ARMOR_TOUGHNESS.multiply(builder, 1 + 0.3 * modifier.getLevel());
     }

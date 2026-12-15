@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:wither",
-  "result": {
-    "fluid": "tinkerscalibration:moltenwither",
-    "amount": 90
-  },
-  "temperature": 1490
-}

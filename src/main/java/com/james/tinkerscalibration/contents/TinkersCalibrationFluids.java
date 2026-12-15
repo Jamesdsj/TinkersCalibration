@@ -28,14 +28,6 @@ public class TinkersCalibrationFluids {
     public static final FlowingFluidObject<ForgeFlowingFluid> moltensoulgold = register("moltensoulgold", 1000);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenjazz = register("moltenjazz", 1300);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenrefinedquartz = register("moltenrefinedquartz", 1200);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenblazerite = register("moltenblazerite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenenderite = register("moltenenderite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltengolderite = register("moltengolderite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenwitherite = register("moltenwitherite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenphanterite = register("moltenphanterite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenspiderite = register("moltenspiderite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenprismarite = register("moltenprismarite", 1250);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenfeatherite = register("moltenfeatherite", 1250);
     //public static final FlowingFluidObject<ForgeFlowingFluid> moltenaltairium = register("moltenaltairium", 1050);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenhalleium = register("moltenhalleium", 1100);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenhothium = register("moltenhothium", 1070);
@@ -49,9 +41,7 @@ public class TinkersCalibrationFluids {
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenwitherium = register("moltenwitherium", 1490);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltengravity = register("moltengravity", 1450);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenhorizonite = register("moltenhorizonite", 790);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenmoonsteel = register("moltenmoonsteel", 870);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenmoonstone = register("moltenmoonstone", 800);
-    public static final FlowingFluidObject<ForgeFlowingFluid> moltenichor = register("moltenichor", 1000);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltentopaz = register("moltentopaz", 700);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenicelandspar = register("moltenicelandspar", 800);
     public static final FlowingFluidObject<ForgeFlowingFluid> moltenlizanite = register("moltenlizanite", 780);
@@ -83,6 +73,6 @@ public class TinkersCalibrationFluids {
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
     }
     private static FlowingFluidObject<ForgeFlowingFluid> register(String name, int temp) {
-        return FLUIDS.register(name).type(hot(name).temperature(temp).lightLevel(12)).block(MapColor.COLOR_RED, 12).bucket().flowing();
+        return FLUIDS.register(name).type(hot(name).temperature(temp).lightLevel(12)).block(MapColor.COLOR_RED, 12).bucket().commonTag().flowing();
     }
 }

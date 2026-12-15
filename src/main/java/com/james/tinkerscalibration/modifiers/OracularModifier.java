@@ -21,6 +21,7 @@ import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
+import java.util.List;
 
 public class OracularModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
     @Override
@@ -31,8 +32,11 @@ public class OracularModifier extends Modifier implements MeleeHitModifierHook, 
         if (target != null) {
             listEffect1 = target.getActiveEffects();
         }
+
         if (listEffect1 != null) {
-            for (MobEffectInstance effect : listEffect1) {
+            List<MobEffectInstance> list = listEffect1.stream().toList();
+            for (MobEffectInstance effect : list) {
+
                 MobEffect ei = effect.getEffect();
                 if (ei.isBeneficial()) {
                     target.removeEffect(ei);
@@ -46,16 +50,21 @@ public class OracularModifier extends Modifier implements MeleeHitModifierHook, 
             }
         }
         Collection<MobEffectInstance> listEffect2 = holder.getActiveEffects();
-        for (MobEffectInstance effect : listEffect2) {
-            MobEffect ei = effect.getEffect();
-            if (ei.getCategory() == MobEffectCategory.HARMFUL) {
-                holder.removeEffect(ei);
-                holder.getCommandSenderWorld().addParticle(
-                        ParticleTypes.HAPPY_VILLAGER,
-                        holder.getX() + RANDOM.nextDouble() - 0.5,
-                        holder.getY() + 1,
-                        holder.getZ() + RANDOM.nextDouble() - 0.5,
-                        0, 0, 0);
+        if (!listEffect2.isEmpty()) {
+
+            List<MobEffectInstance> list = listEffect2.stream().toList();
+
+            for (MobEffectInstance effect : list) {
+                MobEffect ei = effect.getEffect();
+                if (ei.getCategory() == MobEffectCategory.HARMFUL) {
+                    holder.removeEffect(ei);
+                    holder.getCommandSenderWorld().addParticle(
+                            ParticleTypes.HAPPY_VILLAGER,
+                            holder.getX() + RANDOM.nextDouble() - 0.5,
+                            holder.getY() + 1,
+                            holder.getZ() + RANDOM.nextDouble() - 0.5,
+                            0, 0, 0);
+                }
             }
         }
     }
@@ -67,7 +76,9 @@ public class OracularModifier extends Modifier implements MeleeHitModifierHook, 
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if(target != null) {
             Collection<MobEffectInstance> listEffect1 = target.getActiveEffects();
-            for (MobEffectInstance effect : listEffect1) {
+
+            List<MobEffectInstance> list = listEffect1.stream().toList();
+            for (MobEffectInstance effect : list) {
                 MobEffect ei = effect.getEffect();
                 if (ei.isBeneficial()) {
                     target.removeEffect(ei);
@@ -82,7 +93,9 @@ public class OracularModifier extends Modifier implements MeleeHitModifierHook, 
         }
         if(attacker != null) {
             Collection<MobEffectInstance> listEffect2 = attacker.getActiveEffects();
-            for (MobEffectInstance effect : listEffect2) {
+
+            List<MobEffectInstance> list = listEffect2.stream().toList();
+            for (MobEffectInstance effect : list) {
                 MobEffect ei = effect.getEffect();
                 if (ei.getCategory() == MobEffectCategory.HARMFUL) {
                     attacker.removeEffect(ei);

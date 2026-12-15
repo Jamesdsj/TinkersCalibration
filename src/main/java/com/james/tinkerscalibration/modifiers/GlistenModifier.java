@@ -22,21 +22,33 @@ public class GlistenModifier extends Modifier implements ProcessLootModifierHook
     public void processLoot(IToolStackView tool, ModifierEntry modifier, List<ItemStack> generatedLoot, LootContext context) {
         int level = modifier.getLevel();
         int ran = RANDOM.nextInt(999);
-        if(ran == 0 && RANDOM.nextFloat() <= 0.1f * level)
+        if(ran == 0)
         {
-            generatedLoot.add(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
+            if(RANDOM.nextFloat() < 0.1f * level)
+            {
+                generatedLoot.add(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
+            }
         }
-        else if(ran == 1 && RANDOM.nextFloat() <= 0.1f * level)
+        else if(ran == 1)
         {
-            generatedLoot.add(new ItemStack(Items.NETHER_STAR));
+            if(RANDOM.nextFloat() < 0.1f * level)
+            {
+                generatedLoot.add(new ItemStack(Items.NETHER_STAR));
+            }
         }
-        else if(ran <= 11 && RANDOM.nextFloat() <= 0.15f * level)
+        else if(ran <= 11)
         {
-            generatedLoot.add(new ItemStack(Items.DIAMOND));
+            if(RANDOM.nextFloat() < 0.15f * level)
+            {
+                generatedLoot.add(new ItemStack(Items.DIAMOND));
+            }
         }
-        else if(ran <= 21 && RANDOM.nextFloat() <= 0.15f * level)
+        else if(ran <= 21)
         {
-            generatedLoot.add(new ItemStack(Items.EMERALD));
+            if(RANDOM.nextFloat() < 0.15f * level)
+            {
+                generatedLoot.add(new ItemStack(Items.EMERALD));
+            }
         }
         else if(ran <= 121)
         {
@@ -46,6 +58,6 @@ public class GlistenModifier extends Modifier implements ProcessLootModifierHook
         {
             generatedLoot.add(new ItemStack(Items.IRON_NUGGET));
         }
-        
+
     }
 }

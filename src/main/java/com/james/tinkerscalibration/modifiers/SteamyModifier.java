@@ -39,7 +39,7 @@ public class SteamyModifier extends Modifier implements MeleeDamageModifierHook,
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (projectile instanceof AbstractArrow arrow) {
             arrow.setBaseDamage(arrow.getBaseDamage() * 0.75);
-            arrow.setKnockback((int) (arrow.getKnockback() * (1 + 0.25f * modifier.getLevel())));
+            arrow.setKnockback(arrow.getKnockback() + Math.max(1, Math.round(0.25f * modifier.getLevel())));
         }
         return false;
     }

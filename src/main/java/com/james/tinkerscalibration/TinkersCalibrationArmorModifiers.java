@@ -18,16 +18,22 @@ import java.util.function.Supplier;
 public class TinkersCalibrationArmorModifiers {
     private static final ItemDeferredRegisterExtension ITEM = new ItemDeferredRegisterExtension(TinkersCalibration.MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, TinkersCalibration.MODID);
+
+    @SuppressWarnings("removal")
     public static void Init() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
         ITEM.register(bus);
         MODIFIERS.register(FMLJavaModLoadingContext.get().getModEventBus());
     }
+
+    @SuppressWarnings("removal")
     public static void InitT() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         MODIFIERST.register(bus);
     }
+
+    @SuppressWarnings("removal")
     public static void InitN() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         MODIFIERSN.register(bus);
@@ -67,13 +73,6 @@ public class TinkersCalibrationArmorModifiers {
     public static StaticModifier<Modifier> wither_flow = MODIFIERS.register("wither_flow_armor", ArmorWitherFlowModifier::new);
     public static StaticModifier<Modifier> compatible = MODIFIERS.register("compatible_armor", ArmorCompatibleModifier::new);
     public static StaticModifier<Modifier> twilit = MODIFIERST.register("twilit_armor", ArmorTwilitModifier::new);
-    public static StaticModifier<Modifier> blazerite = MODIFIERSN.register("blazerite_armor", ArmorBlazeriteModifier::new);
-    public static StaticModifier<Modifier> enderite = MODIFIERSN.register("enderite_armor", ArmorEnderiteModifier::new);
-    public static StaticModifier<Modifier> prismarite = MODIFIERSN.register("prismarite_armor", ArmorPrismariteModifier::new);
-    public static StaticModifier<Modifier> spiderite = MODIFIERSN.register("spiderite_armor", ArmorSpideriteModifier::new);
-    public static StaticModifier<Modifier> witherite = MODIFIERSN.register("witherite_armor", ArmorWitheriteModifier::new);
-    public static StaticModifier<Modifier> phanterite = MODIFIERSN.register("phanterite_armor", ArmorPhanteriteModifier::new);
-    public static StaticModifier<Modifier> featherite = MODIFIERSN.register("featherite_armor", ArmorFeatheriteModifier::new);
     public static StaticModifier<Modifier> blacksmith = MODIFIERS.register("blacksmith_armor", ArmorBlacksmithModifier::new);
     public static StaticModifier<Modifier> tough = MODIFIERS.register("tough_armor", ArmorToughModifier::new);
     public static StaticModifier<Modifier> circulation = MODIFIERS.register("circulation_armor", ArmorCirculationModifier::new);
@@ -94,5 +93,8 @@ public class TinkersCalibrationArmorModifiers {
     public static StaticModifier<Modifier> noble = MODIFIERS.register("noble_armor", ArmorNobleModifier::new);
     public static StaticModifier<Modifier> dense = MODIFIERS.register("dense_armor", ArmorDenseModifier::new);
     public static StaticModifier<Modifier> extremespeed = MODIFIERS.register("extremespeed_armor", ArmorExtremeSpeedModifier::new);
+    public static StaticModifier<Modifier> satiation = MODIFIERS.register("satiation_armor", ArmorSatiationModifier::new);
+    public static StaticModifier<Modifier> food_therapy = MODIFIERS.register("food_therapy_armor", ArmorFoodTherapyModifier::new);
+    public static StaticModifier<Modifier> aftertaste = MODIFIERS.register("aftertaste_armor", ArmorAfterTasteModifier::new);
 
 }

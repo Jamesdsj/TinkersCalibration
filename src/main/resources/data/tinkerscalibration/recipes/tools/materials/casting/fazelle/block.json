@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_basin",
-  "fluid": {
-    "name": "tinkerscalibration:moltenfazelle",
-    "amount": 810
-  },
-  "result": "tinkerscalibration:fazelle_block",
-  "cooling_time": 255
-}

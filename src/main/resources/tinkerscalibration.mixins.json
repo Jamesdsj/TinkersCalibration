@@ -4,12 +4,19 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "tinkerscalibration.refmap.json",
   "mixins": [
+    "ArmorTrimRecipeMixin",
+    "ArrowDamageMixin",
     "BlueSkiesArmorNerfMixin",
     "BlueSkiesDamageNerfMixin",
     "BlueSkiesFalsiteMixin",
     "BlueSkiesMiningNerfMixin",
     "CreateToolMixin",
-    "StationScreenMixin"
+    "PartSwappingMixin",
+    "PlayerEatMixin",
+    "StationScreenMixin",
+    "ToolNBTMixin",
+    "TooltipTrimMixin",
+    "TrimMixin"
   ],
   "minVersion": "0.8"
 }

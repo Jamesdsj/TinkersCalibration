@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenoraclium",
-    "amount": 90
-  },
-  "temperature": 1440,
-  "output": "tinkerscalibration:oraclium"
-}

@@ -24,7 +24,22 @@ public class ArmorExtremeSpeedModifier extends Modifier implements AttributesMod
     @Override
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
         if (isArmor(slot)) {
-            consumer.accept(Attributes.MOVEMENT_SPEED, new AttributeModifier(UUID.fromString("d60c3fd2-3c78-4021-8e78-8376aaa23c4b"), Attributes.MOVEMENT_SPEED.getDescriptionId(), modifier.getLevel() * 0.1, AttributeModifier.Operation.MULTIPLY_BASE));
+            String uuid = "";
+            switch(slot){
+                case HEAD->{
+                    uuid = "d60c3fd2-3c78-4021-8e78-8376aaa23c4b";
+                }
+                case CHEST-> {
+                    uuid = "03fdcfe7-b66a-4c2b-bdff-714fcddd40de";
+                }
+                case LEGS-> {
+                    uuid = "1acb658e-67ad-4059-b35e-fa0445c61d91";
+                }
+                case FEET-> {
+                    uuid = "73c9d7e3-cc4c-46c7-b9d4-b01b172a2f48";
+                }
+            }
+            consumer.accept(Attributes.MOVEMENT_SPEED, new AttributeModifier(UUID.fromString(uuid), Attributes.MOVEMENT_SPEED.getDescriptionId(), modifier.getLevel() * 0.1, AttributeModifier.Operation.MULTIPLY_BASE));
         }
     }
     @Override

@@ -25,43 +25,64 @@ import slimeknights.tconstruct.library.tools.stat.FloatToolStat;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import javax.annotation.Nullable;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 public class ClusteringModifier extends NoLevelsModifier implements MeleeDamageModifierHook, BreakSpeedModifierHook, TooltipModifierHook, ConditionalStatModifierHook {
-    public float getPercentage(Inventory i) {
-        int sizeInv = i.getContainerSize();
-        float current = 0;
-        float sum = 0;
-        while (sizeInv-- > 0) {
-            ItemStack stackInv = i.getItem(sizeInv);
-            if (stackInv.isEmpty() || !stackInv.is(TinkerTags.Items.MODIFIABLE)) continue;
-            ToolStack toolInv = ToolStack.from(stackInv);
-            current += toolInv.getCurrentDurability();
-            sum += toolInv.getStats().get(ToolStats.DURABILITY);
+    /** Durability ratio at which the bonus switches between damage and speed */
+    private static final float THRESHOLD = 0.45f;
+    /** Bonus granted per point of durability ratio away from the threshold */
+    private static final float BONUS_FACTOR = 0.4f;
+
+    /** Durability ratio cache per player, valid for a single tick to avoid rescanning the whole inventory for every hook */
+    private final Map<Player, CachedRatio> ratioCache = Collections.synchronizedMap(new WeakHashMap<>());
+
+    private record CachedRatio(long gameTime, float ratio) {}
+
+    /** Gets the fraction of remaining durability of all modifiable items in the inventory, NaN when there are none */
+    private float getPercentage(Player player) {
+        long gameTime = player.level().getGameTime();
+        CachedRatio cached = ratioCache.get(player);
+        if (cached != null && cached.gameTime() == gameTime) {
+            return cached.ratio();
         }
-        return current / sum;
+        float ratio = computePercentage(player.getInventory());
+        ratioCache.put(player, new CachedRatio(gameTime, ratio));
+        return ratio;
+    }
+
+    private static float computePercentage(Inventory inventory) {
+        float current = 0;
+        float total = 0;
+        for (int i = 0, size = inventory.getContainerSize(); i < size; i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.isEmpty() || !stack.is(TinkerTags.Items.MODIFIABLE)) continue;
+            ToolStack tool = ToolStack.from(stack);
+            current += tool.getCurrentDurability();
+            total += tool.getStats().get(ToolStats.DURABILITY);
+        }
+        // no modifiable items: keep NaN so every threshold comparison stays false and the modifier is inactive
+        return total > 0 ? current / total : Float.NaN;
     }
 
     @Override
     public void onBreakSpeed(IToolStackView tool, ModifierEntry modifier, PlayerEvent.BreakSpeed event, Direction sideHit, boolean isEffective, float miningSpeedModifier) {
-        Player player = event.getEntity();
-        Inventory inv = player.getInventory();
-        if (getPercentage(inv) <= 0.45) {
-            event.setNewSpeed(event.getNewSpeed() * (1 + (0.45f - getPercentage(inv)) * 0.4f));
+        float percentage = getPercentage(event.getEntity());
+        if (percentage <= THRESHOLD) {
+            event.setNewSpeed(event.getNewSpeed() * (1 + (THRESHOLD - percentage) * BONUS_FACTOR));
         }
     }
 
     @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         Player player = context.getPlayerAttacker();
-        if(player != null) {
-            Inventory inv = player.getInventory();
-            float percentage = getPercentage(inv);
-            if (percentage > 0.45) {
-                return damage * (1 + (percentage - 0.45f) * 0.4f);
-            }
+        if (player == null) {
+            return damage;
         }
-        return damage;
+        float percentage = getPercentage(player);
+        return percentage > THRESHOLD ? damage * (1 + (percentage - THRESHOLD) * BONUS_FACTOR) : damage;
     }
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
@@ -69,43 +90,41 @@ public class ClusteringModifier extends NoLevelsModifier implements MeleeDamageM
     }
     @Override
     public float modifyStat(IToolStackView tool, ModifierEntry modifier, LivingEntity living, FloatToolStat stat, float baseValue, float multiplier) {
-        Player player = (Player) living;
-        Inventory inv = player.getInventory();
-        float percentage = getPercentage(inv);
-        if (percentage > 0.45) {
-            if (stat == ToolStats.PROJECTILE_DAMAGE) {
-                return baseValue * (1 + (percentage - 0.45f) * 0.4f);
-            }
-        } else {
-            if (stat == ToolStats.DRAW_SPEED) {
-                return baseValue * (1 + (0.45f - getPercentage(inv)) * 0.4f);
-            }
+        // skip the inventory lookup entirely for stats this modifier does not touch
+        if (!(living instanceof Player player) || (stat != ToolStats.PROJECTILE_DAMAGE && stat != ToolStats.DRAW_SPEED)) {
+            return baseValue;
         }
-        return baseValue;
+        float percentage = getPercentage(player);
+        if (stat == ToolStats.PROJECTILE_DAMAGE) {
+            return percentage > THRESHOLD ? baseValue * (1 + (percentage - THRESHOLD) * BONUS_FACTOR) : baseValue;
+        }
+        return percentage <= THRESHOLD ? baseValue * (1 + (THRESHOLD - percentage) * BONUS_FACTOR) : baseValue;
     }
 
     @Override
-    public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
+    public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
+        if (player == null || tooltipKey != TooltipKey.SHIFT) {
+            return;
+        }
         boolean harvest = tool.hasTag(TinkerTags.Items.HARVEST);
-        if (player != null) {
-            if (harvest || tool.hasTag(TinkerTags.Items.RANGED)) {
-                if (tooltipKey == TooltipKey.SHIFT) {
-                    Inventory inv = player.getInventory();
-                    float percentage = getPercentage(inv);
-                    if (harvest) {
-                        if (percentage > 0.45) {
-                            TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.attack_damage"), (percentage - 0.45f) * 0.4f, tooltip);
-                        } else {
-                            TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.mining_speed"), (0.45f - percentage) * 0.4f, tooltip);
-                        }
-                    } else {
-                        if (percentage > 0.45) {
-                            TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.projectile_damage"), (percentage - 0.45f) * 0.4f, tooltip);
-                        } else {
-                            TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.draw_speed"), (0.45f - percentage) * 0.4f, tooltip);
-                        }
-                    }
-                }
+        if (!harvest && !tool.hasTag(TinkerTags.Items.RANGED)) {
+            return;
+        }
+        float percentage = getPercentage(player);
+        if (Float.isNaN(percentage)) {
+            return;
+        }
+        if (harvest) {
+            if (percentage > THRESHOLD) {
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.attack_damage"), (percentage - THRESHOLD) * BONUS_FACTOR, tooltip);
+            } else {
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.mining_speed"), (THRESHOLD - percentage) * BONUS_FACTOR, tooltip);
+            }
+        } else {
+            if (percentage > THRESHOLD) {
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.projectile_damage"), (percentage - THRESHOLD) * BONUS_FACTOR, tooltip);
+            } else {
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.clustering.draw_speed"), (THRESHOLD - percentage) * BONUS_FACTOR, tooltip);
             }
         }
     }

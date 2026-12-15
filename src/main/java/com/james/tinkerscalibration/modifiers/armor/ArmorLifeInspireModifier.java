@@ -31,48 +31,46 @@ public class ArmorLifeInspireModifier extends Modifier {
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addModule(new ArmorLevelModule(LIFE, false, null));
     }
+
     private static void onUpdateApply(LivingEvent.LivingTickEvent evt) {
         LivingEntity living = evt.getEntity();
-        if (!living.isSpectator()) {
+        if (!living.isSpectator() && !living.getCommandSenderWorld().isClientSide && living instanceof Player player && player.totalExperience >= 1 && player.getHealth() <= 4 && player.isAlive()) {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
-                if (!living.getCommandSenderWorld().isClientSide && living instanceof Player player && player.totalExperience >= 1 && player.getHealth() <= 4 && player.isAlive()) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
-                        int level = holder.get(LIFE, 0);
-                        if (level > 0) {
-                            if (context.getToolInSlot(EquipmentSlot.LEGS) instanceof ToolStack tool) {
-                                if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
-                                    ToolDamageUtil.damageAnimated(tool, level + 1, player);
-                                    player.giveExperiencePoints(-10 - level * 10);
-                                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
-                                }
+                living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    int level = holder.get(LIFE, 0);
+                    if (level > 0) {
+                        if (context.getToolInSlot(EquipmentSlot.LEGS) instanceof ToolStack tool) {
+                            if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
+                                ToolDamageUtil.damageAnimated(tool, level + 1, player);
+                                player.giveExperiencePoints(-10 - level * 10);
+                                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
                             }
-                            if (context.getToolInSlot(EquipmentSlot.HEAD) instanceof ToolStack tool) {
-                                if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
-                                    ToolDamageUtil.damageAnimated(tool, level + 1, player);
-                                    player.giveExperiencePoints(-10 - level * 10);
-                                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
-                                }
-                            }
-                            if (context.getToolInSlot(EquipmentSlot.CHEST) instanceof ToolStack tool) {
-                                if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
-                                    ToolDamageUtil.damageAnimated(tool, level + 1, player);
-                                    player.giveExperiencePoints(-10 - level * 10);
-                                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
-                                }
-                            }
-                            if (context.getToolInSlot(EquipmentSlot.FEET) instanceof ToolStack tool) {
-                                if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
-                                    ToolDamageUtil.damageAnimated(tool, level + 1, player);
-                                    player.giveExperiencePoints(-10 - level * 10);
-                                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
-                                }
-                            }
-
                         }
-                    });
-                }
+                        if (context.getToolInSlot(EquipmentSlot.HEAD) instanceof ToolStack tool) {
+                            if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
+                                ToolDamageUtil.damageAnimated(tool, level + 1, player);
+                                player.giveExperiencePoints(-10 - level * 10);
+                                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
+                            }
+                        }
+                        if (context.getToolInSlot(EquipmentSlot.CHEST) instanceof ToolStack tool) {
+                            if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
+                                ToolDamageUtil.damageAnimated(tool, level + 1, player);
+                                player.giveExperiencePoints(-10 - level * 10);
+                                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
+                            }
+                        }
+                        if (context.getToolInSlot(EquipmentSlot.FEET) instanceof ToolStack tool) {
+                            if (tool.getModifierLevel(TinkersCalibrationArmorModifiers.lifeinspire.get()) > 0 && !tool.isBroken()) {
+                                ToolDamageUtil.damageAnimated(tool, level + 1, player);
+                                player.giveExperiencePoints(-10 - level * 10);
+                                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * level, level - 1));
+                            }
+                        }
 
+                    }
+                });
             }
         }
     }

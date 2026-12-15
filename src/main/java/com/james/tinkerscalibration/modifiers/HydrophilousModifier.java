@@ -3,6 +3,7 @@ package com.james.tinkerscalibration.modifiers;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.TooltipFlag;
@@ -29,25 +30,33 @@ public class HydrophilousModifier extends Modifier implements BreakSpeedModifier
         Player player = event.getEntity();
         if (player != null && player.isEyeInFluid(FluidTags.WATER)) {
             if (player.hasEffect(MobEffects.DIG_SLOWDOWN)) {
-                event.setNewSpeed(event.getNewSpeed()); //this part is done by mixin
-            } else if (!EnchantmentHelper.hasAquaAffinity(player)) {
+                MobEffectInstance fatigue = player.getEffect(MobEffects.DIG_SLOWDOWN);
+                int amplifier = fatigue.getAmplifier();
+                int level = Math.min(amplifier + 1, 4);
+                float factor = (float) Math.pow(3.0, level);
+                if (amplifier >= 2) {
+                    // 补偿原版 MC-279819：III/IV 级挖掘疲劳系数小了 10 倍
+                    factor *= 10.0F;
+                }
+                event.setNewSpeed(event.getNewSpeed() * factor);}
+            else if (!EnchantmentHelper.hasAquaAffinity(player)) {
                 event.setNewSpeed(event.getNewSpeed() * 5);
             } else {
-                event.setNewSpeed(event.getNewSpeed() + 5 * modifier.getLevel());
+                event.setNewSpeed(event.getNewSpeed() + 5 * modifier.getLevel() * miningSpeedModifier);
             }
         }
     }
 
     @Override
     public int getPriority() {
-        return 60;
+        return 160;
     }
 
     @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         Player player = context.getPlayerAttacker();
         if (player != null && player.isEyeInFluid(FluidTags.WATER)) {
-            return damage + modifier.getLevel() * 5;
+            return damage + modifier.getLevel() * 5 * tool.getMultiplier(ToolStats.ATTACK_DAMAGE);
         }
         return damage;
     }
@@ -71,7 +80,7 @@ public class HydrophilousModifier extends Modifier implements BreakSpeedModifier
                 }
                 TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.hydrophilous.mining_speed1"), percent * scale, tooltip);
             } else if (!EnchantmentHelper.hasAquaAffinity(player)) {
-                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.hydrophilous.mining_speed2"), 5f, tooltip);
+                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.hydrophilous.mining_speed2"), 4f, tooltip);
             } else {
                 TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.MINING_SPEED, TinkerTags.Items.HARVEST, 5 * modifier.getLevel(), tooltip);
             }

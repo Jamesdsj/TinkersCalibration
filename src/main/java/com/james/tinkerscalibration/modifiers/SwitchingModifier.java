@@ -37,7 +37,7 @@ public class SwitchingModifier extends Modifier implements MeleeHitModifierHook,
     }
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
-        if (target != null && attacker.isAlive() && target.isAlive()) {
+        if (target != null && attacker != null && attacker.isAlive() && target.isAlive()) {
             BlockPos posHolder = attacker.getOnPos();
             BlockPos posTarget = target.getOnPos();
             target.moveTo(posHolder.getX(), posHolder.getY(), posHolder.getZ());

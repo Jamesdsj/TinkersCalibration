@@ -14,7 +14,7 @@ public class WeatherBeatenModifier extends Modifier implements ToolDamageModifie
     @Override
     public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, @javax.annotation.Nullable LivingEntity holder) {
         if (holder != null && (holder.getCommandSenderWorld().getBiome(holder.getOnPos()).value().getBaseTemperature() <= 0.5f || holder.getCommandSenderWorld().getBiome(holder.getOnPos()).value().getBaseTemperature() >= 1.5f)) {
-            return ReduceToolDamageModule.reduceDamage(amount, Math.abs(holder.getCommandSenderWorld().getBiome(holder.getOnPos()).value().getBaseTemperature() - 0.75f) * (25 + 5 * modifier.getLevel()));
+            return ReduceToolDamageModule.reduceDamage(amount, Math.abs(holder.getCommandSenderWorld().getBiome(holder.getOnPos()).value().getBaseTemperature() - 0.75f) * (25 + 5 * modifier.getLevel()) / 100f);
         }
         return amount;
     }

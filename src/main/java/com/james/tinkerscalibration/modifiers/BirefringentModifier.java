@@ -40,8 +40,7 @@ public class BirefringentModifier extends Modifier implements MeleeHitModifierHo
 
         if (damageDealt > 0 && !world.isClientSide && target.isAlive() && RANDOM.nextFloat() <= 0.3f * modifier.getLevel()) {
             target.invulnerableTime = 0;
-            target.hurt(new DamageSource(player.getCommandSenderWorld().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.PLAYER_ATTACK)), damageDealt);
-            Random random = (Random) target.getCommandSenderWorld().random;
+            target.hurt(target.damageSources().playerAttack(player), damageDealt);
             //target.getCommandSenderWorld().addParticle(Utils.birefringentParticle.get(),
             //        target.getX() + random.nextDouble() - 0.5,
             //        target.getY() + random.nextDouble(),
@@ -55,10 +54,9 @@ public class BirefringentModifier extends Modifier implements MeleeHitModifierHo
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (target != null && attacker != null && projectile instanceof AbstractArrow arrow) {
             float damageDealt = (float) ((float) arrow.getBaseDamage() * arrow.getDeltaMovement().length());
-            if (damageDealt > 0 && !attacker.getCommandSenderWorld().isClientSide && target.isAlive() && RANDOM.nextFloat() <= 0.3f * modifier.getLevel()) {
+            if (damageDealt > 0 && !attacker.getCommandSenderWorld().isClientSide && target.isAlive() && RANDOM.nextFloat() <= 0.3f * modifier.getLevel() && attacker instanceof Player player) {
+                target.hurt(target.damageSources().arrow(arrow, player), damageDealt);
                 target.invulnerableTime = 0;
-                target.hurt(new DamageSource(attacker.getCommandSenderWorld().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.PLAYER_ATTACK)), damageDealt);
-                Random random = (Random) target.getCommandSenderWorld().random;
                 //target.getCommandSenderWorld().addParticle(Utils.birefringentParticle.get(),
                 //        target.getX() + random.nextDouble() - 0.5,
                 //        target.getY() + random.nextDouble(),

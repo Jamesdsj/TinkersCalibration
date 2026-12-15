@@ -41,20 +41,40 @@ public class ArmorClusteringModifier extends Modifier implements InventoryTickMo
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
         if (isArmor(slot)) {
             float percent = tool.getPersistentData().getFloat(KEY);
+            String uuid1 = "";
+            String uuid2 = "";
+            switch (slot) {
+                case HEAD -> {
+                    uuid1 = "3c6d3e21-2c8d-4b91-8c02-1ad64e871ea2";
+                    uuid2 = "b319b529-0d43-4831-be9b-bfa99b26008e";
+                }
+                case CHEST -> {
+                    uuid1 = "cdd14e30-399c-4474-8ae8-b121c58f21af";
+                    uuid2 = "adca1864-b729-4c7a-9b6b-4616a977b1ca";
+                }
+                case LEGS -> {
+                    uuid1 = "15013309-a83d-4900-b5e3-60953819e421";
+                    uuid2 = "814090bc-35a6-4ca1-a1f3-4dc759126a98";
+                }
+                case FEET -> {
+                    uuid1 = "fa247303-6614-47f3-913c-c3a3e56ff85f";
+                    uuid2 = "e1b668b4-ca13-4054-8f67-2982cd4a88f4";
+                }
+            }
             if (percent > 0.45) {
-                consumer.accept(Attributes.ARMOR, new AttributeModifier(UUID.fromString("7000a1df-3fe9-4867-9442-8e255d4be96f"), Attributes.ARMOR.getDescriptionId(), (percent - 0.45) * 0.4f, AttributeModifier.Operation.MULTIPLY_BASE));
+                consumer.accept(Attributes.ARMOR, new AttributeModifier(UUID.fromString(uuid1), Attributes.ARMOR.getDescriptionId(), (percent - 0.45) * 0.4f, AttributeModifier.Operation.MULTIPLY_BASE));
             }
             else
             {
-                consumer.accept(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(UUID.fromString("030355b4-24e5-4d82-b5c4-bf0c7770f84e"), Attributes.ARMOR_TOUGHNESS.getDescriptionId(), (0.45 - percent) * 0.4f, AttributeModifier.Operation.MULTIPLY_BASE));
+                consumer.accept(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(UUID.fromString(uuid2), Attributes.ARMOR_TOUGHNESS.getDescriptionId(), (0.45 - percent) * 0.4f, AttributeModifier.Operation.MULTIPLY_BASE));
             }
         }
     }
     @Override
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         ModDataNBT persistentData = tool.getPersistentData();
-        if (!world.isClientSide) {
-            persistentData.putFloat(KEY, getPercentage(((Player)holder).getInventory()));
+        if (!world.isClientSide && holder instanceof Player player) {
+            persistentData.putFloat(KEY, getPercentage(player.getInventory()));
         }
     }
     public float getPercentage(Inventory i) {

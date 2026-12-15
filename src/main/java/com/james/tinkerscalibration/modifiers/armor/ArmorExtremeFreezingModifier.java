@@ -36,12 +36,13 @@ public class ArmorExtremeFreezingModifier extends Modifier {
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addModule(new ArmorLevelModule(FREEZING, false, null));
     }
+
     private static void onHurt(LivingHurtEvent event) {
         LivingEntity living = event.getEntity();
         Entity attacker = event.getSource().getEntity();
         living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
             int level = holder.get(FREEZING, 0);
-            if(level > 0 && attacker instanceof LivingEntity attackerl) {
+            if (level > 0 && attacker instanceof LivingEntity attackerl) {
 
                 attackerl.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
                 attackerl.setTicksFrozen(140 + 60 * level);
@@ -51,31 +52,28 @@ public class ArmorExtremeFreezingModifier extends Modifier {
 
     private static void onUpdateApply(LivingEvent.LivingTickEvent evt) {
         LivingEntity living = evt.getEntity();
-        if (!living.isSpectator()) {
+        if (!living.isSpectator() && !living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 80 == 0) {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
-                if (!living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 80 == 0) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
-                        int level = holder.get(FREEZING, 0);
-                        if (level > 0) {
-                            float range = 5 + 3 * level;
-                            List<Mob> ens = living.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(living.getX() - range, living.getY() - range, living.getZ() - range, living.getX() + range, living.getY() + range, living.getZ() + range));
-                            if (!ens.isEmpty())
-                                for (Mob en : ens) {
-                                    if (en == null) continue;
-                                    en.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
-                                    en.setTicksFrozen(140 + 60 * level);
-                                }
+                living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    int level = holder.get(FREEZING, 0);
+                    if (level > 0) {
+                        float range = 5 + 3 * level;
+                        List<Mob> ens = living.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(living.getX() - range, living.getY() - range, living.getZ() - range, living.getX() + range, living.getY() + range, living.getZ() + range));
+                        if (!ens.isEmpty())
+                            for (Mob en : ens) {
+                                if (en == null) continue;
+                                en.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                                en.setTicksFrozen(140 + 60 * level);
+                            }
 
-                            living.getCommandSenderWorld().addParticle(ParticleTypes.SNOWFLAKE,
-                                    living.getX() + RANDOM.nextDouble() - 0.5,
-                                    living.getY() + RANDOM.nextDouble(),
-                                    living.getZ() + RANDOM.nextDouble() - 0.5,
-                                    0.0D, 0.25D, 0.0D);
-                        }
-                    });
-                }
-
+                        living.getCommandSenderWorld().addParticle(ParticleTypes.SNOWFLAKE,
+                                living.getX() + RANDOM.nextDouble() - 0.5,
+                                living.getY() + RANDOM.nextDouble(),
+                                living.getZ() + RANDOM.nextDouble() - 0.5,
+                                0.0D, 0.25D, 0.0D);
+                    }
+                });
             }
         }
     }

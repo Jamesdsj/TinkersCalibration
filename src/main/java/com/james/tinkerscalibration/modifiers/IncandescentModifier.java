@@ -3,6 +3,7 @@ package com.james.tinkerscalibration.modifiers;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -26,15 +27,15 @@ import java.util.List;
 public class IncandescentModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        if (context.isFullyCharged()) {
-            Player player = context.getPlayerAttacker();
+        Player player = context.getPlayerAttacker();
+        if (context.isFullyCharged() && player != null) {
             double x = player.getX();
             double y = player.getY();
             double z = player.getZ();
             double range = 5 + modifier.getLevel() * 5;
             List<Mob> targets = player.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(x - range, y - range, z - range, x + range, y + range, z + range));
             for (Mob target : targets) {
-                if (target != null) {
+                if (target instanceof Enemy) {
                     target.setSecondsOnFire(modifier.getLevel() * 5);
                     player.getCommandSenderWorld().addParticle(
                             ParticleTypes.FLAME,
@@ -60,13 +61,13 @@ public class IncandescentModifier extends Modifier implements MeleeHitModifierHo
             double range = 5 + level * 5;
             List<Mob> targets = target.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(x - range, y - range, z - range, x + range, y + range, z + range));
             for (Mob target1 : targets) {
-                if (target1 != null) {
+                if (target1 instanceof Enemy) {
                     target1.setSecondsOnFire(level * 5);
-                    attacker.getCommandSenderWorld().addParticle(
+                    target1.getCommandSenderWorld().addParticle(
                             ParticleTypes.FLAME,
-                            target.getX() + RANDOM.nextDouble() - 0.5,
-                            target.getY() + 1,
-                            target.getZ() + RANDOM.nextDouble() - 0.5,
+                            target1.getX() + RANDOM.nextDouble() - 0.5,
+                            target1.getY() + 1,
+                            target1.getZ() + RANDOM.nextDouble() - 0.5,
                             0, 0, 0);
                 }
             }

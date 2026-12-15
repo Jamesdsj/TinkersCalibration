@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:molteninertwitherium",
-    "amount": 90
-  },
-  "temperature": 1130,
-  "output": "tinkerscalibration:inertwitherium"
-}

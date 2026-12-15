@@ -123,6 +123,7 @@ public class SpaghettiModifier extends NoLevelsModifier implements GeneralIntera
     }
 
     @Override
+    @SuppressWarnings("removal")
     public boolean shouldDisplay(boolean advanced) {
         return false;
     }

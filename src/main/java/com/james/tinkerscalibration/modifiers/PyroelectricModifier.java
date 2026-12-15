@@ -6,6 +6,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -45,9 +46,9 @@ public class PyroelectricModifier extends Modifier implements MeleeHitModifierHo
         if (!world.isClientSide) // server - deal damage
         {
             for (Mob en : list) {
-                if (en == holder) continue;
+                if (en == holder || !(en instanceof Enemy)) continue;
                 en.invulnerableTime = 0;
-                en.hurt(new DamageSource(holder.getCommandSenderWorld().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.LIGHTNING_BOLT)), damage);
+                en.hurt(holder.damageSources().lightningBolt(), damage);
             }
         }
     }
@@ -68,13 +69,14 @@ public class PyroelectricModifier extends Modifier implements MeleeHitModifierHo
 
         final float damage = temp * 0.5f;
         int level = modifier.getLevel();
-        List<Mob> list = world.getEntitiesOfClass(Mob.class, new AABB(target.getX() - 5 * level, target.getY() - 5 * level, target.getZ() - 5 * level, target.getX() + 5 * level, target.getX() + 5 * level, target.getX() + 5 * level));
+        List<Mob> list = world.getEntitiesOfClass(Mob.class, new AABB(target.getX() - 5 * level, target.getY() - 5 * level, target.getZ() - 5 * level, target.getX() + 5 * level, target.getY() + 5 * level, target.getZ() + 5 * level));
         if (!world.isClientSide && attacker != null) // server - deal damage
         {
             for (Mob en : list) {
-                if (en == attacker) continue;
+                if (en == attacker || !(en instanceof Enemy)) continue;
+
+                en.hurt(attacker.damageSources().lightningBolt(), damage);
                 en.invulnerableTime = 0;
-                en.hurt(new DamageSource(attacker.getCommandSenderWorld().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.LIGHTNING_BOLT)), damage);
             }
         }
         return false;

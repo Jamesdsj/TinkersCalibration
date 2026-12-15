@@ -14,6 +14,7 @@ import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.build.ModifierRemovalHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.DurabilityDisplayModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
 import slimeknights.tconstruct.library.modifiers.impl.DurabilityShieldModifier;
@@ -23,15 +24,16 @@ import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.util.List;
 
-public class FalsiteModifier extends DurabilityShieldModifier implements TooltipModifierHook {
+public class FalsiteModifier extends DurabilityShieldModifier implements TooltipModifierHook, ModifierRemovalHook {
 
     private static final Component FALSITE = TConstruct.makeTranslation("modifier", "falsite");
     private final ResourceLocation KEY = new ResourceLocation(TinkersCalibration.MODID, "falsite");
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP, ModifierHooks.TOOL_DAMAGE);
+        hookBuilder.addHook(this, ModifierHooks.TOOLTIP, ModifierHooks.TOOL_DAMAGE, ModifierHooks.REMOVE);
     }
+    @SuppressWarnings("removal")
     public boolean shouldDisplay(boolean advanced) {
         return false;
     }

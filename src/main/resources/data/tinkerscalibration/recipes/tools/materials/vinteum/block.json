@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "mna:vinteum_block"
-  },
-  "value": 9,
-  "needed": 1,
-  "material": "tinkerscalibration:vinteum"
-}

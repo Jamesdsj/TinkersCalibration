@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:bnetherite",
-  "result": {
-    "fluid": "tinkerscalibration:moltenblazerite",
-    "amount": 90
-  },
-  "temperature": 1250
-}

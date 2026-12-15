@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenhalleium",
-    "amount": 90
-  },
-  "temperature": 1100,
-  "output": "tinkerscalibration:halleium"
-}

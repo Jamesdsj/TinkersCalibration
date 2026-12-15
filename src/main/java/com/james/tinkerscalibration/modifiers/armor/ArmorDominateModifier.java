@@ -44,7 +44,7 @@ public class ArmorDominateModifier extends Modifier implements AttributesModifie
     }
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK, ModifierHooks.REMOVE, ModifierHooks.ATTRIBUTES);
+        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK, ModifierHooks.REMOVE, ModifierHooks.ATTRIBUTES, ModifierHooks.TOOLTIP);
     }
     @Override
     public Component onRemoved(IToolStackView tool, Modifier modifier) {
@@ -58,10 +58,25 @@ public class ArmorDominateModifier extends Modifier implements AttributesModifie
     @Override
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
         if (isArmor(slot)) {
+            String uuid = "";
+            switch(slot){
+                case HEAD->{
+                    uuid = "ead86e6d-75d7-440f-acae-159b530f5eee";
+                }
+                case CHEST-> {
+                    uuid = "10f54348-890a-4012-873d-49d0947c1494";
+                }
+                case LEGS-> {
+                    uuid = "38806e48-c68e-41b8-a216-5609cf7d8ffc";
+                }
+                case FEET-> {
+                    uuid = "8c5104a6-2d41-41e5-9728-7ec03fd6d546";
+                }
+            }
             ModDataNBT persistentData = tool.getPersistentData();
             float value = persistentData.getFloat(KEY);
             if (value != 0) {
-                consumer.accept(Attributes.ATTACK_DAMAGE, new AttributeModifier(UUID.fromString("ead86e6d-75d7-440f-acae-159b530f5eee"), Attributes.ATTACK_DAMAGE.getDescriptionId(), Math.cbrt(value), AttributeModifier.Operation.ADDITION));
+                consumer.accept(Attributes.ATTACK_DAMAGE, new AttributeModifier(UUID.fromString(uuid), Attributes.ATTACK_DAMAGE.getDescriptionId(), Math.cbrt(value), AttributeModifier.Operation.ADDITION));
             }
         }
     }

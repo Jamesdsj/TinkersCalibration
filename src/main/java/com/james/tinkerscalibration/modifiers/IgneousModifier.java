@@ -46,14 +46,14 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
     private static final Component UNBREAKING = TConstruct.makeTranslation("modifier", "igneous.unbreaking");
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.BREAK_SPEED, ModifierHooks.INVENTORY_TICK, ModifierHooks.CONDITIONAL_STAT, ModifierHooks.TOOLTIP, ModifierHooks.TOOL_DAMAGE);
+        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.BREAK_SPEED, ModifierHooks.INVENTORY_TICK, ModifierHooks.CONDITIONAL_STAT, ModifierHooks.TOOLTIP, ModifierHooks.TOOL_DAMAGE, ModifierHooks.REMOVE);
     }
     @Override
     public float getMeleeDamage(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull ToolAttackContext context, float baseDamage, float damage) {
         ModDataNBT persistentData = tool.getPersistentData();
         if (persistentData.contains(KEY, 5)) {
             float value = persistentData.getFloat(KEY);
-            return (float) (damage * (1 + value * 0.1));
+            return (float) (damage * (1 + Math.min(value, 5f * modifier.getLevel()) * 0.1));
         }
         return damage;
     }
@@ -63,7 +63,7 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
         ModDataNBT persistentData = tool.getPersistentData();
         if (persistentData.contains(KEY, 5)) {
             float value = persistentData.getFloat(KEY);
-            event.setNewSpeed((float) (event.getOriginalSpeed() * (1 + value * 0.1)));
+            event.setNewSpeed((float) (event.getNewSpeed() * (1 + Math.min(value, 5f * modifier.getLevel()) * 0.1)));
         }
     }
 
@@ -77,7 +77,7 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
         ModDataNBT persistentData = tool.getPersistentData();
         if (persistentData.contains(KEY, 5)) {
             float value = persistentData.getFloat(KEY);
-            if (value >= modifier.getLevel() / 5f) {
+            if (value >= modifier.getLevel()) {
                 return ReduceToolDamageModule.reduceDamage(amount, (float) (0.1 * modifier.getLevel()));
             } else {
                 return ReduceToolDamageModule.reduceDamage(amount, value / 10);
@@ -91,6 +91,9 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
         if(tool.getModifierLevel(this.getId()) == 0) {
             tool.getPersistentData().remove(KEY);
         }
+        else {
+            tool.getPersistentData().putFloat(KEY, Math.min(tool.getModifierLevel(this.getId()) * 5, tool.getPersistentData().getFloat(KEY)));
+        }
         return null;
     }
 
@@ -100,10 +103,10 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
         if (persistentData.contains(KEY, 5)) {
             float value = persistentData.getFloat(KEY);
             if (stat == DRAW_SPEED) {
-                return (float) (baseValue * (1 + value * 0.1));
+                return (float) (baseValue * (1 + Math.min(value, 5f * modifier.getLevel()) * 0.1));
             }
             if (stat == PROJECTILE_DAMAGE) {
-                return (float) (baseValue * (1 + value * 0.1));
+                return (float) (baseValue * (1 + Math.min(value, 5f * modifier.getLevel()) * 0.1));
             }
         }
         return baseValue;
@@ -114,7 +117,11 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
         ModDataNBT persistentData = tool.getPersistentData();
         if (!world.isClientSide && holder.tickCount % 100 == 0 && isSelected && holder.isOnFire()) {
             if (persistentData.getFloat(KEY) <= 5 * modifier.getLevel() && RANDOM.nextFloat() <= 0.6f * modifier.getLevel()) {
-                persistentData.putFloat(KEY, persistentData.getFloat(KEY) + 0.1f);
+                float value = persistentData.getFloat(KEY);
+                float max = 5 * modifier.getLevel();
+                if (value < max) {
+                    persistentData.putFloat(KEY, Math.min(max, value + 0.1f));
+                }
             }
         }
     }
@@ -126,11 +133,13 @@ public class IgneousModifier extends Modifier implements ModifierRemovalHook, To
             boolean harvest = tool.hasTag(TinkerTags.Items.HARVEST);
             if (persistentData.contains(KEY, 5)) {
                 float value = persistentData.getFloat(KEY);
-                TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.igneous.attack_damage"), value * 0.1, tooltip);
+                value = Math.min(value, 5f * modifier.getLevel());
                 if (harvest) {
+                    TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.igneous.attack_damage"), value * 0.1, tooltip);
                     TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.igneous.mining_speed"), value * 0.1, tooltip);
                 } else {
                     TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.igneous.draw_speed"), value * 0.1, tooltip);
+                    TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.modifier.igneous.projectile_damage"), value * 0.1, tooltip);
                 }
                 if (value >= modifier.getLevel()) {
                     TooltipModifierHook.addPercentBoost(modifier.getModifier(), UNBREAKING, 0.1 * modifier.getLevel(), tooltip);

@@ -1,8 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#tinkerscalibration:cold_biomes",
-  "features": [
-    "tinkerscalibration:hothium_ore"
-  ],
-  "step": "underground_decoration"
-}

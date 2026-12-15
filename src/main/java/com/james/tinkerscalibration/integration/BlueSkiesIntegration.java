@@ -41,7 +41,9 @@ public class BlueSkiesIntegration {
     public static final MaterialId pyrope = createMaterial("pyrope");
     public BlueSkiesIntegration() {
     }
+    @SuppressWarnings("removal")
     public static void Init() {
+
         MODIFIERS.register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 }

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:ventium",
-  "result": {
-    "fluid": "tinkerscalibration:moltenventium",
-    "amount": 90
-  },
-  "temperature": 800
-}

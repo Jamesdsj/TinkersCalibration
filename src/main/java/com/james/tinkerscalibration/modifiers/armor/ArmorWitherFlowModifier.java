@@ -17,7 +17,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 public class ArmorWitherFlowModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> WITHER = TConstruct.createKey("retribution");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> WITHER = TConstruct.createKey("wither_flow");
 
     public ArmorWitherFlowModifier() {
         super();

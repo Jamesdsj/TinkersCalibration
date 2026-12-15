@@ -32,7 +32,7 @@ public class ArmorFamiliarModifier extends Modifier {
             int level = holder.get(FAMILIAR, 0);
             if(level > 0)
                 if (living instanceof Player player && attacker != null && player.getLastHurtByMob() != null && attacker.getType() == player.getLastHurtByMob().getType()) {
-                    event.setAmount(event.getAmount() * (1 - 0.15f * level));
+                    event.setAmount(event.getAmount() * (1 - 0.15f * Math.min(4, level)));
                 }
         });
     }

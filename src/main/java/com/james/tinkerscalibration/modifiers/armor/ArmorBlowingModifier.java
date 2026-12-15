@@ -17,7 +17,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 public class ArmorBlowingModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> BLOW = TConstruct.createKey("over_natural_armor");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> BLOW = TConstruct.createKey("blowing_armor");
 
     public ArmorBlowingModifier() {
         super();

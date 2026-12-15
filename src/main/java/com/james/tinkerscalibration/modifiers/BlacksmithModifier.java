@@ -61,8 +61,8 @@ public class BlacksmithModifier extends Modifier implements ToolStatsModifierHoo
             double y = player.getY();
             if (tooltipKey == TooltipKey.SHIFT && y >= 0 && y <= 64) {
                 if (harvest) {
-                    TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.blacksmith.attack_damage"), (64 - y) * 0.0016, tooltip);
-                    TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.blacksmith.attack_speed"), 1 - (64 - y) * 0.0016, tooltip);
+                    TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.blacksmith.attack_damage"), (64 - y) * 0.008, tooltip);
+                    //TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.blacksmith.attack_speed"), 1 - (64 - y) * 0.0016, tooltip);
                 } else {
                     TooltipModifierHook.addPercentBoost(modifier.getModifier(), Component.translatable("modifier.tinkerscalibration.blacksmith.velocity"), (64 - y) * 0.016, tooltip);
                 }

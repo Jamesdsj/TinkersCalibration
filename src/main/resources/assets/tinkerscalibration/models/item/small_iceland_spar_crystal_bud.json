@@ -1,6 +1,0 @@
-{
-  "parent": "item/small_amethyst_bud",
-  "textures": {
-    "layer0": "tinkerscalibration:block/geode/iceland_spar/small_bud"
-  }
-}

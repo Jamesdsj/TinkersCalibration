@@ -25,7 +25,7 @@ public class ArmorBlacksmithModifier extends Modifier implements ToolStatsModifi
         if (!source.is(DamageTypes.FELL_OUT_OF_WORLD)) {
             LivingEntity living = context.getEntity();
             if (living.getY() <= 64 && living.getY() >= 0) {
-                modifierValue *= 1 + (float)(64 - living.getY()) * 0.01f;
+                modifierValue += Math.min((float) ((64 - living.getY()) * 0.01f * modifier.getLevel()), 2f);
             }
         }
 

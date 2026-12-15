@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "tinkerscalibration:vibrating_crystal_block"
-  },
-  "value": 4,
-  "needed": 1,
-  "material": "tinkerscalibration:vibrating_crystal"
-}

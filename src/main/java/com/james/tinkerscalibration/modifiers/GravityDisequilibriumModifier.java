@@ -30,7 +30,7 @@ public class GravityDisequilibriumModifier extends Modifier implements BlockInte
     @Override
     public InteractionResult afterBlockUse(IToolStackView tool, ModifierEntry modifier, UseOnContext context, InteractionSource source) {
         Player entity = context.getPlayer();
-        if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken() && entity != null) {
+        if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken() && entity != null && !context.getLevel().isClientSide) {
             int level = modifier.getLevel();
             double x = entity.getX();
             double y = entity.getY();
@@ -45,7 +45,7 @@ public class GravityDisequilibriumModifier extends Modifier implements BlockInte
                     Vec3 motion = target.getDeltaMovement();
                     if (!target.onGround()) {
                         target.setDeltaMovement(motion.x,
-                                motion.y - 0.8f * level,
+                                motion.y - 2f * level,
                                 motion.z);
                     }
                 }

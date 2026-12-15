@@ -19,8 +19,8 @@ public class MossyMendingModifier extends Modifier implements InventoryTickModif
 
     @Override
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (!world.isClientSide && holder.tickCount % 5 == 0 && holder instanceof Player && stack.getDamageValue() > 0 && holder.getUseItem() != stack && ((Player) holder).totalExperience >= 1) {
-            ToolDamageUtil.repair(tool, modifier.getLevel() + 1);
+        if (isCorrectSlot && !world.isClientSide && holder.tickCount % 5 == 0 && holder instanceof Player && stack.getDamageValue() > 0 && ((Player) holder).totalExperience >= 1) {
+            stack.setDamageValue(stack.getDamageValue() - modifier.getLevel() - 1);
             ((Player) holder).giveExperiencePoints(-1);
         }
     }

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:prnetherite",
-  "result": {
-    "fluid": "tinkerscalibration:moltenprismarite",
-    "amount": 90
-  },
-  "temperature": 1250
-}

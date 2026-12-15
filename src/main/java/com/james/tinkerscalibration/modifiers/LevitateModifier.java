@@ -44,8 +44,9 @@ public class LevitateModifier extends Modifier implements MeleeHitModifierHook, 
 
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
-        if (target != null && (!(projectile instanceof AbstractArrow arrow) || arrow.isCritArrow())) {
+        if (target != null && target.isAlive() && (!(projectile instanceof AbstractArrow arrow) || arrow.isCritArrow())) {
             target.addEffect(makeLevitateEffect(modifier.getLevel()));
+
         }
         return false;
     }

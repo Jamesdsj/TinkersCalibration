@@ -36,7 +36,7 @@ public class VengeanceModifier extends Modifier implements MeleeDamageModifierHo
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (projectile instanceof AbstractArrow arrow) {
-            if (attacker != null && attacker.getLastHurtByMob() == target) {
+            if (attacker != null && target != null && attacker.getLastHurtByMob() == target) {
                 arrow.setBaseDamage(arrow.getBaseDamage() * (1 + 0.25 * modifier.getLevel()));
             }
 

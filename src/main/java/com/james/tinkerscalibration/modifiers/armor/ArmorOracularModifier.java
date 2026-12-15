@@ -17,6 +17,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 import java.util.Collection;
+import java.util.List;
 
 public class ArmorOracularModifier extends Modifier {
     private static final TinkerDataCapability.TinkerDataKey<Integer> ORACULAR = TConstruct.createKey("oracular_armor");
@@ -41,8 +42,8 @@ public class ArmorOracularModifier extends Modifier {
                 if (attacker instanceof LivingEntity attackerl && living != attackerl) {
                     listEffect1 = attackerl.getActiveEffects();
                     if (!listEffect1.isEmpty()) {
-                        for (int i = 0; i < listEffect1.size(); i++) {
-                            MobEffectInstance effect = listEffect1.stream().toList().get(i);
+                        List<MobEffectInstance> list = listEffect1.stream().toList();
+                        for(MobEffectInstance effect : list){
                             if (effect != null) {
                                 MobEffect ei = effect.getEffect();
                                 if (ei.isBeneficial()) {
@@ -60,8 +61,8 @@ public class ArmorOracularModifier extends Modifier {
                 }
                 listEffect2 = living.getActiveEffects();
                 if (!listEffect2.isEmpty()) {
-                    for (int i = 0; i < listEffect2.size(); i++) {
-                        MobEffectInstance effect = listEffect2.stream().toList().get(i);
+                    List<MobEffectInstance> list = listEffect2.stream().toList();
+                    for(MobEffectInstance effect : list){
                         if(effect != null) {
                             MobEffect ei = effect.getEffect();
                             if (ei.getCategory() == MobEffectCategory.HARMFUL) {

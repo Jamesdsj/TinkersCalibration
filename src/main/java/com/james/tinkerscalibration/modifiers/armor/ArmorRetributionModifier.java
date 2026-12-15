@@ -10,6 +10,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import slimeknights.tconstruct.TConstruct;
+import slimeknights.tconstruct.common.TinkerEffect;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
@@ -34,7 +35,7 @@ public class ArmorRetributionModifier extends Modifier {
             int level = holder.get(RETRIBUTION, 0);
             if (level > 0 && attacker instanceof LivingEntity attackerl) {
                 if (event.getAmount() != 0) {
-                    int effectLevel = Math.min(7, Utils.envyEffect.get().getLevel(living) + 1);
+                    int effectLevel = Math.min(7, TinkerEffect.getLevel(living, Utils.envyArmorEffect.get()) + 1);
                     Utils.envyArmorEffect.get().apply(living, 5 * 20, effectLevel, true);
                     Utils.envied.get().apply(attackerl, 5 * 20, effectLevel, true);
                 }

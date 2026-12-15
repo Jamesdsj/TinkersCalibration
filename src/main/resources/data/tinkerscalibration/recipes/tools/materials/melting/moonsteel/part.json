@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:moonsteel",
-  "result": {
-    "fluid": "tinkerscalibration:moltenmoonsteel",
-    "amount": 90
-  },
-  "temperature": 1450
-}

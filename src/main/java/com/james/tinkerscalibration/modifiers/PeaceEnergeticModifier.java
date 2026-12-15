@@ -17,7 +17,7 @@ public class PeaceEnergeticModifier extends Modifier implements InventoryTickMod
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if (!world.isClientSide && isSelected && holder.tickCount % 20 == 0) {
             Vec3 motion = holder.getDeltaMovement();
-            if (motion.x() == 0 && motion.z() == 0)
+            if (Math.abs(Math.sqrt(motion.x * motion.x + motion.z * motion.z)) == 0)
                 holder.heal((float) modifier.getLevel() / 2);
         }
     }

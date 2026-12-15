@@ -66,7 +66,7 @@ public class CirculationModifier extends Modifier implements TooltipModifierHook
             }
         } else {
             if (stat == ToolStats.VELOCITY) {
-                return baseValue + (1 + 0.3f * level);
+                return baseValue * (1 + 0.3f * level);
             }
         }
         return baseValue;

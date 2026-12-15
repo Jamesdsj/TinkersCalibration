@@ -15,7 +15,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 public class ArmorLevitateModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> LEVITATE = TConstruct.createKey("heavy");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> LEVITATE = TConstruct.createKey("levitate");
 
     public ArmorLevitateModifier() {
         super();

@@ -17,11 +17,30 @@ import java.util.function.BiConsumer;
 
 public class ArmorHydrophilousModifier extends Modifier implements AttributesModifierHook {
 
-  private static final String ATTRIBUTE_BONUS = "3af0e77b-d0f3-4300-a5a9-d142cce63b3c";
-
+  public boolean isArmor(EquipmentSlot slot)
+  {
+    return slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST || slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET;
+  }
   @Override
-  public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute,AttributeModifier> consumer) {
-    consumer.accept(ForgeMod.SWIM_SPEED.get(), new AttributeModifier(UUID.fromString(ATTRIBUTE_BONUS),ForgeMod.SWIM_SPEED.toString(),  0.15f * modifier.getEffectiveLevel(), Operation.MULTIPLY_TOTAL));
+  public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
+    if (isArmor(slot)) {
+      String uuid = "";
+      switch (slot) {
+        case HEAD -> {
+          uuid = "bbd9d3ea-4210-4fdd-be9d-a17992589f8b";
+        }
+        case CHEST -> {
+          uuid = "3e57e548-e9a8-493a-8bcf-de7c81b9c6a4";
+        }
+        case LEGS -> {
+          uuid = "f243430b-ba92-4e9c-9f68-386f14aaf6df";
+        }
+        case FEET -> {
+          uuid = "ccd9ec37-636d-4ad2-b8f2-1b17e530d6da";
+        }
+      }
+      consumer.accept(ForgeMod.SWIM_SPEED.get(), new AttributeModifier(UUID.fromString(uuid), ForgeMod.SWIM_SPEED.toString(), 0.15f * modifier.getEffectiveLevel(), Operation.MULTIPLY_TOTAL));
+    }
   }
   @Override
   protected void registerHooks(ModuleHookMap.Builder hookBuilder) {

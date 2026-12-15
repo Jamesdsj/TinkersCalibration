@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "tinkerscalibration:moltenprehnite",
-    "amount": 100
-  },
-  "temperature": 700,
-  "output": "tinkerscalibration:prehnite"
-}

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:jazz",
-  "result": {
-    "fluid": "tinkerscalibration:moltenjazz",
-    "amount": 90
-  },
-  "temperature": 1300
-}

@@ -36,12 +36,13 @@ public class ArmorIncandescentModifier extends Modifier {
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addModule(new ArmorLevelModule(INCANDESCENT, false, null));
     }
+
     private static void onHurt(LivingHurtEvent event) {
         LivingEntity living = event.getEntity();
         Entity attacker = event.getSource().getEntity();
         living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
             int level = holder.get(INCANDESCENT, 0);
-            if(level > 0 && attacker != null) {
+            if (level > 0 && attacker != null) {
                 attacker.setSecondsOnFire((int) (event.getAmount()));
                 attacker.hurt(new DamageSource(event.getEntity().getCommandSenderWorld().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.ON_FIRE)), event.getAmount() * 0.1f * level);
             }
@@ -50,30 +51,27 @@ public class ArmorIncandescentModifier extends Modifier {
 
     private static void onUpdateApply(LivingEvent.LivingTickEvent evt) {
         LivingEntity living = evt.getEntity();
-        if (!living.isSpectator()) {
+        if (!living.isSpectator() && !living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 80 == 0) {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
-                if (!living.getCommandSenderWorld().isClientSide && living.isAlive() && living.tickCount % 80 == 0) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
-                        int level = holder.get(INCANDESCENT, 0);
-                        if (level > 0) {
-                            float range = 5 + 3 * level;
-                            List<Mob> ens = living.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(living.getX() - range, living.getY() - range, living.getZ() - range, living.getX() + range, living.getY() + range, living.getZ() + range));
-                            if (!ens.isEmpty())
-                                for (Mob en : ens) {
-                                    if (en == null) continue;
-                                    en.setSecondsOnFire(2 * level);
-                                }
+                living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    int level = holder.get(INCANDESCENT, 0);
+                    if (level > 0) {
+                        float range = 5 + 3 * level;
+                        List<Mob> ens = living.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(living.getX() - range, living.getY() - range, living.getZ() - range, living.getX() + range, living.getY() + range, living.getZ() + range));
+                        if (!ens.isEmpty())
+                            for (Mob en : ens) {
+                                if (en == null) continue;
+                                en.setSecondsOnFire(2 * level);
+                            }
 
-                            living.getCommandSenderWorld().addParticle(ParticleTypes.FLAME,
-                                    living.getX() + RANDOM.nextDouble() - 0.5,
-                                    living.getY() + RANDOM.nextDouble(),
-                                    living.getZ() + RANDOM.nextDouble() - 0.5,
-                                    0.0D, 0.25D, 0.0D);
-                        }
-                    });
-                }
-
+                        living.getCommandSenderWorld().addParticle(ParticleTypes.FLAME,
+                                living.getX() + RANDOM.nextDouble() - 0.5,
+                                living.getY() + RANDOM.nextDouble(),
+                                living.getZ() + RANDOM.nextDouble() - 0.5,
+                                0.0D, 0.25D, 0.0D);
+                    }
+                });
             }
         }
     }

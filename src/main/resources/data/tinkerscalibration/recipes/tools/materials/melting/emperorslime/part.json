@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input":"tinkerscalibration:emperorslime",
-  "result": {
-    "fluid": "tinkerscalibration:moltenemperorslime",
-    "amount": 90
-  },
-  "temperature": 1150
-}

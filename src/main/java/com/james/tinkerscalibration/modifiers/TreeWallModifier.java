@@ -3,6 +3,7 @@ package com.james.tinkerscalibration.modifiers;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.behavior.ToolDamageModifierHook;
@@ -35,7 +36,7 @@ public class TreeWallModifier extends DurabilityShieldModifier implements Invent
 
     @Override
     public int getDurabilityWidth(IToolStackView tool, ModifierEntry modifier) {
-        return 0;
+        return super.getDurabilityWidth(tool, modifier);
     }
 
     @Override
@@ -46,7 +47,8 @@ public class TreeWallModifier extends DurabilityShieldModifier implements Invent
         return -1;
     }
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
+        super.registerHooks(hookBuilder);
         hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK, ModifierHooks.DURABILITY_DISPLAY, ModifierHooks.TOOL_DAMAGE);
     }
     public int getTreeWall(IToolStackView tool)
@@ -68,7 +70,7 @@ public class TreeWallModifier extends DurabilityShieldModifier implements Invent
 
     @Override
     public void onInventoryTick(@Nonnull IToolStackView tool, ModifierEntry modifier, @Nonnull Level world, @Nonnull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (!world.isClientSide && holder.tickCount % 120 == 0 && holder.getUseItem() != stack) {
+        if (!world.isClientSide && holder.tickCount % 240 == 0 && holder.getUseItem() != stack) {
             if(RANDOM.nextFloat() <= 0.4f * modifier.getLevel())
             {
                 addTreeWall(tool, modifier, modifier.getLevel());
