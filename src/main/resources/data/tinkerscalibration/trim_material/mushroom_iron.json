@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_mushroom_iron",
+  "description": {
+    "color": "#8B4513",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.mushroom_iron"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:mushroom_iron_ingot",
+  "item_model_index": 1.0
+}

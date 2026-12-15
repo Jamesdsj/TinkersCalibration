@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_gravity",
+  "description": {
+    "color": "#5B4040",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.gravity"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:gravity_ingot",
+  "item_model_index": 1.0
+}

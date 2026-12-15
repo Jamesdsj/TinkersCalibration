@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_purpur",
+  "description": {
+    "color": "#A472A3",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.purpur"
+      }
+    ]
+  },
+  "ingredient": "minecraft:popped_chorus_fruit",
+  "item_model_index": 1.0
+}

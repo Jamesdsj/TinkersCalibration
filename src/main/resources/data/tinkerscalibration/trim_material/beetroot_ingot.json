@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_beetroot_iron",
+  "description": {
+    "color": "#DC143C",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.beetroot_iron"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:beetroot_iron_ingot",
+  "item_model_index": 1.0
+}

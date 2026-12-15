@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "tag": "forge:molten_manyullyn",
+      "amount": 90
+    },
+    {
+      "tag": "forge:molten_hepatizon",
+      "amount": 90
+    },
+    {
+      "fluid": "tconstruct:blazing_blood",
+      "amount": 30
+    }
+  ],
+  "result": {
+    "fluid": "tinkerscalibration:moltenmandite",
+    "amount": 180
+  },
+  "temperature": 1450
+}

@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_tonium",
+  "description": {
+    "color": "#0B5F00",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.tonium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:tonium_ingot",
+  "item_model_index": 1.0
+}

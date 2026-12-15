@@ -1,0 +1,56 @@
+{
+  "fallbacks": [
+    "metal"
+  ],
+  "color": "C87D82",
+  "luminosity": 0,
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": [
+          {
+            "grey": 0,
+            "color": "FF69363A"
+          },
+          {
+            "grey": 63,
+            "color": "FF7E484C"
+          },
+          {
+            "grey": 102,
+            "color": "FF94575C"
+          },
+          {
+            "grey": 140,
+            "color": "FFAF666C"
+          },
+          {
+            "grey": 178,
+            "color": "FFC87D82"
+          },
+          {
+            "grey": 216,
+            "color": "FFF0A8A4"
+          },
+          {
+            "grey": 255,
+            "color": "FFFBCECC"
+          }
+        ]
+      }
+    },
+    "supported_stats": [
+      "tconstruct:armor_plating",
+      "tconstruct:plating_boots",
+      "tconstruct:plating_leggings",
+      "tconstruct:plating_chestplate",
+      "tconstruct:plating_helmet",
+      "tconstruct:plating_shield",
+      "tconstruct:maille",
+      "tconstruct:armor_maille"
+    ],
+    "ignore_material_stats": false
+  }
+}

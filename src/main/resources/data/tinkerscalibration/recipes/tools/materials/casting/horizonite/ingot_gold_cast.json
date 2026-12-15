@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenhorizonite",
+    "amount": 90
+  },
+  "result": "blue_skies:horizonite_ingot",
+  "cooling_time": 100
+}

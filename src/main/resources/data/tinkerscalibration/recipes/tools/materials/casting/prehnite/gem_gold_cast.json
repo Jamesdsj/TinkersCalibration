@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/gem"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenprehnite",
+    "amount": 100
+  },
+  "result": "tinkerscalibration:prehnite_crystal",
+  "cooling_time": 45
+}

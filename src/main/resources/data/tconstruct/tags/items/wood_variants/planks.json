@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "blue_skies:lunar_planks",
+      "required": false
+    },
+    {
+      "id": "blue_skies:cherry_planks",
+      "required": false
+    },
+    {
+      "id": "blue_skies:starlit_planks",
+      "required": false
+    },
+    {
+      "id": "blue_skies:maple_planks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_lizanite",
+  "description": {
+    "color": "#DD2AEC",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.lizanite"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:lizanite_crystal",
+  "item_model_index": 1.0
+}

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltencharoite",
+    "amount": 100
+  },
+  "temperature": 1400,
+  "output": "tinkerscalibration:charoite"
+}

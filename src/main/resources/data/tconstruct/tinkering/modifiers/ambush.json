@@ -1,0 +1,62 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "formula": [
+        "$health", "$max_health", "/",
+        0.5, "-",
+        "percent_clamp",
+        "$level", "*",
+        5, "*",
+        "$multiplier", "*",
+        "$damage", "+"
+      ],
+      "percent": false,
+      "variables": {
+        "max_health": {
+          "type": "tconstruct:entity",
+          "attribute": "minecraft:generic.max_health",
+          "entity_type": "tconstruct:attribute",
+          "fallback": 20.0,
+          "which": "attacker"
+        },
+        "health": {
+          "type": "tconstruct:entity",
+          "entity_type": "tconstruct:health",
+          "fallback": 0.0,
+          "which": "attacker"
+        }
+      }
+    },
+    {
+      "type": "tconstruct:conditional_stat",
+      "formula": [
+        "$health", "$max_health", "/",
+        0.5, "-",
+        "percent_clamp",
+        "$level", "*",
+        3, "*",
+        "$multiplier", "*",
+        "$value", "+"
+      ],
+      "percent": false,
+      "stat": "tconstruct:projectile_damage",
+      "variables": {
+        "max_health": {
+          "type": "tconstruct:entity",
+          "attribute": "minecraft:generic.max_health",
+          "entity_type": "tconstruct:attribute",
+          "fallback": 20.0,
+          "which": "attacker"
+        },
+        "health": {
+          "type": "tconstruct:entity",
+          "entity_type": "tconstruct:health",
+          "fallback": 0.0
+        }
+      }
+    }
+  ],
+  "tooltip_display": "always"
+}

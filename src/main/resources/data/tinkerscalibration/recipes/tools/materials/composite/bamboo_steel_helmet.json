@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tinkerscalibration:helmet_plating_dummy_bamboo"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "tag": "tconstruct:molten_iron",
+    "amount": 90
+  },
+  "result": {
+    "item": "tconstruct:helmet_plating",
+    "nbt": {
+      "Material": "tinkerscalibration:bamboosteel"
+    }
+  },
+  "cooling_time": 166
+}

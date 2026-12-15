@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_tourmaline",
+  "description": {
+    "color": "#7D519D",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.tourmaline"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:tourmaline",
+  "item_model_index": 1.0
+}

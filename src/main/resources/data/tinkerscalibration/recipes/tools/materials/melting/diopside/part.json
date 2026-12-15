@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_melting",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "input":"tinkerscalibration:diopside",
+  "result": {
+    "fluid": "tinkerscalibration:moltendiopside",
+    "amount": 100
+  },
+  "temperature": 1400
+}

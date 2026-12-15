@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_prehnite",
+  "description": {
+    "color": "#AAA82F",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.prehnite"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:prehnite_crystal",
+  "item_model_index": 1.0
+}

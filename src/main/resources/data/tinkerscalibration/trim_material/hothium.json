@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_hothium",
+  "description": {
+    "color": "#5F91AF",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.hothium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:hothium_ingot",
+  "item_model_index": 1.0
+}

@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tinkerscalibration:hard_wheat_rod"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "fluid": "minecraft:water",
+    "amount": 3000
+  },
+  "result": "tinkerscalibration:wet_soft_noodles",
+  "cooling_time": 18000
+}

@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tconstruct:pig_iron_nugget"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "tag": "tconstruct:beetroot_soup",
+    "amount": 30
+  },
+  "result": "tinkerscalibration:beetroot_iron_nugget",
+  "cooling_time": 18
+}

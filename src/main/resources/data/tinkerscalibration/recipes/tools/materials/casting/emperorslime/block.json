@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenemperorslime",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:emperorslime_block",
+  "cooling_time": 275
+}

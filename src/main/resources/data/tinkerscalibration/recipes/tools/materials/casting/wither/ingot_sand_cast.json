@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/single_use/ingot"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenwitherium",
+    "amount": 90
+  },
+  "result": "tinkerscalibration:witherium_ingot",
+  "cooling_time": 100
+}

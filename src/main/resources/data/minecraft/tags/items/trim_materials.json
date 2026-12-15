@@ -1,0 +1,46 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/mangobberslime",
+    "#forge:ingots/alumite",
+    "#forge:ingots/mandite",
+    "#forge:ingots/gravity",
+    "#forge:ingots/lindsteel",
+    "#forge:ingots/fazelle",
+    "#forge:ingots/grain",
+    "#forge:ingots/emperorslime",
+    "#forge:ingots/soulgold",
+    "#forge:ingots/jazz",
+    "#forge:ingots/immersed_silver",
+    "#forge:ingots/inert_witherium",
+    "#forge:ingots/halleium",
+    "#forge:ingots/hothium",
+    "#forge:ingots/magiga",
+    "#forge:ingots/tonium",
+    "#forge:ingots/oraclium",
+    "#forge:ingots/steamium",
+    "#forge:ingots/stellarium",
+    "#forge:ingots/witherium",
+    "#forge:ingots/beetroot_iron",
+    "#forge:ingots/mushroom_iron",
+    "#forge:ingots/rabbit_iron",
+    "tinkerscalibration:corundum",
+    "tinkerscalibration:spinel",
+    "tinkerscalibration:tourmaline",
+    "tinkerscalibration:prehnite_crystal",
+    "tinkerscalibration:topaz_crystal",
+    "tinkerscalibration:lizanite_crystal",
+    "tinkerscalibration:iceland_spar_crystal",
+    "tinkerscalibration:hymon",
+    "tinkerscalibration:bamboo_steel",
+    "tinkerscalibration:vibrating_crystal",
+    {
+      "id": "gobber2:gobber2_ingot",
+      "required": false
+    },
+    {
+      "id": "gobber2:gobber2_ingot_nether",
+      "required": false
+    }
+  ]
+}

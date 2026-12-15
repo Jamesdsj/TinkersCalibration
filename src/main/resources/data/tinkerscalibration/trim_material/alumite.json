@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_alumite",
+  "description": {
+    "color": "#E29AEC",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.alumite"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:alumite_ingot",
+  "item_model_index": 1.0
+}

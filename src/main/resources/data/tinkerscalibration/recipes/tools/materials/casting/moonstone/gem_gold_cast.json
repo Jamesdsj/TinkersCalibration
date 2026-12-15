@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/gem"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenmoonstone",
+    "amount": 200
+  },
+  "result": "blue_skies:moonstone",
+  "cooling_time": 45
+}

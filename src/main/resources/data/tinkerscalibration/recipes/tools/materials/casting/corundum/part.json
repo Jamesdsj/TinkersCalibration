@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltencorundum",
+    "amount": 100
+  },
+  "temperature": 925,
+  "output": "tinkerscalibration:corundum"
+}

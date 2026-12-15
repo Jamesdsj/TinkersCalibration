@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_table",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenfiberglass",
+    "amount": 90
+  },
+  "result": "tinkerscalibration:fiberglass",
+  "cooling_time": 175
+}

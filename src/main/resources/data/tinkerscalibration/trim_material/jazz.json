@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_jazz",
+  "description": {
+    "color": "#5E86A3",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.jazz"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:jazz_ingot",
+  "item_model_index": 1.0
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "tag": "forge:molten_titanium",
+    "amount": 90
+  },
+  "temperature": 1350,
+  "output": "tinkerscalibration:titanium"
+}

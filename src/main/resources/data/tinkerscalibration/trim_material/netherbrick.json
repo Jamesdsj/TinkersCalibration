@@ -1,0 +1,15 @@
+
+{
+  "asset_name": "tinkerscalibration_netherbrick",
+  "description": {
+    "color": "#8b0000",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.netherbrick"
+      }
+    ]
+  },
+  "ingredient": "minecraft:nether_brick",
+  "item_model_index": 1.0
+}

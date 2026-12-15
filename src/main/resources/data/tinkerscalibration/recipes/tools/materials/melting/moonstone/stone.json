@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:melting",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "ingredient":{ "item":"blue_skies:moonstone"},
+  "result": {
+    "fluid": "tinkerscalibration:moltenmoonstone",
+    "amount": 200
+  },
+  "temperature": 800,
+  "time": 80
+}

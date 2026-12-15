@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_magiga",
+  "description": {
+    "color": "#936FDF",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.magiga"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:magiga_ingot",
+  "item_model_index": 1.0
+}

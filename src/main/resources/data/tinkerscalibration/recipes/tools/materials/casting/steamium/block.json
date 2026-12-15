@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltensteamium",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:steamium_block",
+  "cooling_time": 275
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenalumite",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:alumite_block",
+  "cooling_time": 165
+}

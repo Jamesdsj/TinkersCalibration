@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/single_use/nugget"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenventium",
+    "amount": 10
+  },
+  "result": "blue_skies:ventium_nugget",
+  "cooling_time": 40
+}

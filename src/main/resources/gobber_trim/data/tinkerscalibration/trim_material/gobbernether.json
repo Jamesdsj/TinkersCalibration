@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_gobbernether",
+  "description": {
+    "color": "#A20004",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.gobbernether"
+      }
+    ]
+  },
+  "ingredient": "gobber2:gobber2_ingot_nether",
+  "item_model_index": 1.0
+}

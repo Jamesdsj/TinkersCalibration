@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/single_use/gem"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltencharoite",
+    "amount": 100
+  },
+  "result": "blue_skies:charoite",
+  "cooling_time": 45
+}

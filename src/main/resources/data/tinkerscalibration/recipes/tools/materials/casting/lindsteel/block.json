@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenlindsteel",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:lindsteel_block",
+  "cooling_time": 275
+}

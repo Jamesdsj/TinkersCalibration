@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient":{ "item":"tinkerscalibration:beetroot_iron_nugget"},
+  "result": {
+    "fluid": "tconstruct:molten_pig_iron",
+    "amount": 10
+  },
+  "temperature": 800,
+  "time": 15,
+  "byproducts": [
+    {
+      "fluid": "tconstruct:beetroot_soup",
+      "amount": 30
+    }
+  ]
+}

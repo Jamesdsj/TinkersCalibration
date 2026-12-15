@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:melting",
+
+  "conditions": [
+    {
+      "modid": "mna",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "ingredient": { "item": "blue_skies:ventium_ingot"},
+  "result": {
+    "fluid": "tinkerscalibration:moltenventium",
+    "amount": 90
+  },
+  "temperature": 800,
+  "time": 70
+}

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_melting",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "input":"tinkerscalibration:ventium",
+  "result": {
+    "fluid": "tinkerscalibration:moltenventium",
+    "amount": 90
+  },
+  "temperature": 800
+}

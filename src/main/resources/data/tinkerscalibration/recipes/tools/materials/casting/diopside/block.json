@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:casting_basin",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltendiopside",
+    "amount": 900
+  },
+  "result": "blue_skies:diopside_block",
+  "cooling_time": 125
+}

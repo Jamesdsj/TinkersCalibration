@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_bamboosteel",
+  "description": {
+    "color": "#2f4f4f",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.bamboosteel"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:bamboo_steel",
+  "item_model_index": 1.0
+}

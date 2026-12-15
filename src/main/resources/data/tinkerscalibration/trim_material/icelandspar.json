@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_icelandspar",
+  "description": {
+    "color": "#78AFE3",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.icelandspar"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:iceland_spar_crystal",
+  "item_model_index": 1.0
+}

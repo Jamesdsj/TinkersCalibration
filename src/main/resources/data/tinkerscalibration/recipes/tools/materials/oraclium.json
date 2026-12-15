@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "fluid": "tinkerscalibration:moltenmagiga",
+      "amount": 90
+    },
+    {
+      "fluid": "tinkerscalibration:moltentonium",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "fluid": "tinkerscalibration:moltenoraclium",
+    "amount": 180
+  },
+  "temperature": 1440
+}

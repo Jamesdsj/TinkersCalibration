@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:melting",
+  "conditions": [
+    {
+      "modid": "gobber2",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "ingredient": {
+    "item": "gobber2:gobber2_block"
+  },
+  "result": {
+    "fluid": "tinkerscalibration:moltengobber",
+    "amount": 810
+  },
+  "temperature": 800,
+  "time": 110
+}

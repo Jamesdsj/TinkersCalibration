@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltentopaz",
+    "amount": 400
+  },
+  "result": "tinkerscalibration:topaz_block",
+  "cooling_time": 275
+}

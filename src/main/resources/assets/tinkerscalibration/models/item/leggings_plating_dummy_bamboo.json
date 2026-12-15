@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tinkerscalibration:item/leggings_plating_dummy_bamboo"
+  }
+}

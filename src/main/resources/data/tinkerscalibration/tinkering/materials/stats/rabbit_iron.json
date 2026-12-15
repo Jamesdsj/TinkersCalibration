@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "tconstruct:maille": {},
+    "tconstruct:plating_boots": {
+      "armor": 2.0,
+      "durability": 332,
+      "knockback_resistance": 0.1,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 5.5,
+      "durability": 398,
+      "knockback_resistance": 0.1,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 2.5,
+      "durability": 281,
+      "knockback_resistance": 0.1,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 4.5,
+      "durability": 377,
+      "knockback_resistance": 0.1,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_shield": {
+      "durability": 440,
+      "knockback_resistance": 0.1,
+      "toughness": 1.5
+    }
+  }
+}

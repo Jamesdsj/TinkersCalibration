@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/single_use/nugget"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenstellarium",
+    "amount": 10
+  },
+  "result": "tinkerscalibration:stellarium_nugget",
+  "cooling_time": 40
+}

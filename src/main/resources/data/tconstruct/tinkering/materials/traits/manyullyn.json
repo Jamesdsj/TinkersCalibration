@@ -1,0 +1,20 @@
+{
+  "default": [
+    {
+      "name": "tconstruct:insatiable",
+      "level": 1
+    },
+    {
+      "name": "tconstruct:ambush",
+      "level": 1
+    }
+  ],
+  "perStat": {
+  "tconstruct:armor": [
+    {
+      "level": 1,
+      "name": "tconstruct:kinetic"
+    }
+  ]
+}
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenalumite",
+    "amount": 90
+  },
+  "temperature": 925,
+  "output": "tinkerscalibration:alumite"
+}

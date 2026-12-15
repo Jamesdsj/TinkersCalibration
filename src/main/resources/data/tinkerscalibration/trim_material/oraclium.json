@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_oraclium",
+  "description": {
+    "color": "#B5E746",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.oraclium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:oraclium_ingot",
+  "item_model_index": 1.0
+}

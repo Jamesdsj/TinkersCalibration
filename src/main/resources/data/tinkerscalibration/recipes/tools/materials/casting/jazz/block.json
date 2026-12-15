@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenjazz",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:jazz_block",
+  "cooling_time": 275
+}

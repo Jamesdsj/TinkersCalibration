@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_melting",
+  "input":"tinkerscalibration:netherite",
+  "result": {
+    "fluid": "tconstruct:molten_netherite",
+    "amount": 30
+  },
+  "temperature": 1450,
+  "byproducts": [
+    {
+      "fluid": "tconstruct:molten_diamond",
+      "amount": 100
+    }
+  ]
+}

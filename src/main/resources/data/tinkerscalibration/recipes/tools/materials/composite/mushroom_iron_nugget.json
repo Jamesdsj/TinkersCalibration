@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tconstruct:pig_iron_nugget"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "tag": "tconstruct:mushroom_stew",
+    "amount": 30
+  },
+  "result": "tinkerscalibration:mushroom_iron_nugget",
+  "cooling_time": 18
+}

@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_topaz",
+  "description": {
+    "color": "#176691",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.topaz"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:topaz_crystal",
+  "item_model_index": 1.0
+}

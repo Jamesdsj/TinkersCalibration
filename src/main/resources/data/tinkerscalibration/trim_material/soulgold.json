@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_soulgold",
+  "description": {
+    "color": "#b8860b",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.soulgold"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:soulgold_ingot",
+  "item_model_index": 1.0
+}

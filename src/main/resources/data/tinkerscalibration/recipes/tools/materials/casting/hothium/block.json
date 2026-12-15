@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenhothium",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:hothium_block",
+  "cooling_time": 275
+}

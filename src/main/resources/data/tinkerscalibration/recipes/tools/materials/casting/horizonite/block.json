@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:casting_basin",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenhorizonite",
+    "amount": 810
+  },
+  "result": "blue_skies:horizonite_block",
+  "cooling_time": 275
+}

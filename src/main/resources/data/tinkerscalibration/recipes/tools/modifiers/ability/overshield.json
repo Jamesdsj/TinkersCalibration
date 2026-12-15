@@ -1,0 +1,29 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "tag": "forge:slimeballs",
+      "amount_needed": 10
+    },
+    {
+      "item": "tconstruct:plate_shield"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    }
+  ],
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/chestplate"
+  },
+  "slots": {
+    "abilities": 1
+  },
+  "requirements": {
+    "name": "tconstruct:overslime",
+    "level": 1,
+    "error": "recipe.tinkerscalibration.overshield.overslime"
+  },
+  "allow_crystal": true,
+  "result": "tinkerscalibration:overshield",
+  "level": 1
+}

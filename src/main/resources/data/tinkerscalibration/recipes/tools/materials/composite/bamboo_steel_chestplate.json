@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "tinkerscalibration:chestplate_plating_dummy_bamboo"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "tag": "tconstruct:molten_iron",
+    "amount": 180
+  },
+  "result": {
+    "item": "tconstruct:chestplate_plating",
+    "nbt": {
+      "Material": "tinkerscalibration:bamboosteel"
+    }
+  },
+  "cooling_time": 166
+}

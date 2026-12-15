@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "fluid": "tconstruct:liquid_soul",
+      "amount": 300
+    },
+    {
+      "tag": "forge:molten_gold",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "fluid": "tinkerscalibration:moltensoulgold",
+    "amount": 150
+  },
+  "temperature": 1000
+}

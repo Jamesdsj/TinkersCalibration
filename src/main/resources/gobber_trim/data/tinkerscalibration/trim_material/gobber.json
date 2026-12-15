@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_gobber",
+  "description": {
+    "color": "#6495ed",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.gobber"
+      }
+    ]
+  },
+  "ingredient": "gobber2:gobber2_ingot",
+  "item_model_index": 1.0
+}

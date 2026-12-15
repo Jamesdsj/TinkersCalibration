@@ -1,0 +1,19 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tinkerscalibration:dimensional_stat",
+      "stat": "tconstruct:projectile_damage",
+      "dimensions": ["minecraft:overworld"],
+      "value": 1.0
+    },
+    {
+      "type": "tinkerscalibration:dimensional_stat",
+      "stat": "tconstruct:velocity",
+      "dimensions": ["minecraft:overworld"],
+      "reverse": true,
+      "value": 0.5
+    }
+  ],
+  "tooltip_display": "always"
+}

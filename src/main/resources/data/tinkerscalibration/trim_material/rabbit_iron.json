@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_rabbit_iron",
+  "description": {
+    "color": "#FFB6C1",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.rabbit_iron"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:rabbit_iron_ingot",
+  "item_model_index": 1.0
+}

@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_stellarium",
+  "description": {
+    "color": "#5A575A",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.stellarium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:stellarium_ingot",
+  "item_model_index": 1.0
+}

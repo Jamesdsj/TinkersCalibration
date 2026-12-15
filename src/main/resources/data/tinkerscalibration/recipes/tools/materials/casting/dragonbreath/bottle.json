@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "minecraft:glass_bottle"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "fluid": "tinkerscalibration:dragonbreath",
+    "amount": 1000
+  },
+  "result": "minecraft:dragon_breath",
+  "cooling_time": 100
+}

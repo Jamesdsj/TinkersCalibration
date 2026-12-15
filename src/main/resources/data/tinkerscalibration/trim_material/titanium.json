@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_titanium",
+  "description": {
+    "color": "#CDD5D8",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.titanium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:titanium_ingot",
+  "item_model_index": 1.0
+}

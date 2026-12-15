@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltentonium",
+    "amount": 90
+  },
+  "result": "tinkerscalibration:tonium_ingot",
+  "cooling_time": 100
+}

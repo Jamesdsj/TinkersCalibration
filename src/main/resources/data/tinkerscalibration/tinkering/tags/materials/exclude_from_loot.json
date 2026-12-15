@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tinkerscalibration:mangobberslime",
+      "required": false
+    },
+    {
+      "id": "tinkerscalibration:gobber",
+      "required": false
+    },
+    {
+      "id": "tinkerscalibration:gobbernether",
+      "required": false
+    }
+  ]
+}

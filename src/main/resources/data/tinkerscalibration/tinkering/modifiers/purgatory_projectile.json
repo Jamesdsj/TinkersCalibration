@@ -1,0 +1,13 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tinkerscalibration:dimensional_stat",
+      "stat": "tconstruct:velocity",
+      "dimensions": ["minecraft:the_nether"],
+      "percent": true,
+      "value": 0.25
+    }
+  ],
+  "tooltip_display": "always"
+}

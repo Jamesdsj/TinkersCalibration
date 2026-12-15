@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltensteamium",
+    "amount": 90
+  },
+  "temperature": 1100,
+  "output": "tinkerscalibration:steamium"
+}

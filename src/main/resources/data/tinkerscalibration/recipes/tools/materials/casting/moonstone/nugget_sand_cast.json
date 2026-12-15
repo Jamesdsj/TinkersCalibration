@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:casting_table",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/single_use/nugget"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenmoonstone",
+    "amount": 100
+  },
+  "result": "blue_skies:moonstone_shard",
+  "cooling_time": 30
+}

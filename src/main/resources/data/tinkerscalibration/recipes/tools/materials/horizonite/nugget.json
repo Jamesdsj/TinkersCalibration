@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material",
+  "conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "ingredient": {
+    "item": "blue_skies:horizonite_nugget"
+  },
+  "value": 1,
+  "needed": 9,
+  "material": "tinkerscalibration:horizonite"
+}

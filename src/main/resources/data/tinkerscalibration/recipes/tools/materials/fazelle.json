@@ -1,0 +1,24 @@
+{
+  "type": "tconstruct:alloy",
+  "conditions": [
+    {
+      "modid": "tinkers_thinking",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "inputs": [
+    {
+      "fluid": "tinkers_thinking:molten_ardite",
+      "amount": 270
+    },
+    {
+      "fluid": "tconstruct:molten_debris",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "fluid": "tinkerscalibration:moltenfazelle",
+    "amount": 360
+  },
+  "temperature": 1200
+}

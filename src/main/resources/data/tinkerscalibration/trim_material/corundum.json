@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_corundum",
+  "description": {
+    "color": "#56177A",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.corundum"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:corundum",
+  "item_model_index": 1.0
+}

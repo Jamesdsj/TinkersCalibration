@@ -1,0 +1,58 @@
+{
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:handle": {
+      "durability": 0.55,
+      "mining_speed": 0.55,
+      "melee_speed": 0.55,
+      "melee_damage": 0.55
+    },
+    "tconstruct:head": {
+      "durability": 1700,
+      "mining_speed": 7.1,
+      "mining_tier": "gobber2:nether_gobber",
+      "melee_attack": 5
+    },
+    "tconstruct:limb": {
+      "durability": 1700,
+      "draw_speed": 0.35,
+      "velocity": 0.35,
+      "accuracy": 0.35
+    },
+    "tconstruct:grip": {
+      "durability": 0.55,
+      "accuracy": 0.35,
+      "melee_damage": 5.5
+    },
+    "tconstruct:maille": {},
+    "tconstruct:plating_boots": {
+      "armor": 4.0,
+      "durability": 433,
+      "knockback_resistance": 0.03,
+      "toughness": 3
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 9,
+      "durability": 497,
+      "knockback_resistance": 0.03,
+      "toughness": 3
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 4.0,
+      "durability": 446,
+      "knockback_resistance": 0.03,
+      "toughness": 3
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 8.5,
+      "durability": 483,
+      "knockback_resistance": 0.03,
+      "toughness": 3
+    },
+    "tconstruct:plating_shield": {
+      "durability": 545,
+      "knockback_resistance": 0.03,
+      "toughness": 3
+    }
+  }
+}

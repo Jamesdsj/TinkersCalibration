@@ -1,0 +1,20 @@
+{
+  "type": "tconstruct:composable",
+  "level_display": {
+    "type": "tconstruct:unique",
+    "first_unique": false,
+    "unique_until": 3
+  },
+  "modules": [
+    {
+      "type": "tinkerscalibration:overshield_bar",
+      "each_level": 1
+    },
+    {
+      "type": "tinkerscalibration:overshield_module",
+      "flat": 0
+    }
+  ],
+  "priority": 200,
+  "tooltip_display": "always"
+}

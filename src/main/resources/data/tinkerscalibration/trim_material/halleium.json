@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_halleium",
+  "description": {
+    "color": "#905D00",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.halleium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:halleium_ingot",
+  "item_model_index": 1.0
+}

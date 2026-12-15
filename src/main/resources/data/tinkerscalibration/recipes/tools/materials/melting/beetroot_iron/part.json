@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_melting",
+  "input":"tinkerscalibration:beetroot_iron",
+  "result": {
+    "fluid": "tconstruct:molten_pig_iron",
+    "amount": 90
+  },
+  "temperature": 800,
+  "byproducts": [
+    {
+      "fluid": "tconstruct:beetroot_soup",
+      "amount": 250
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltencorundum",
+    "amount": 400
+  },
+  "result": "tinkerscalibration:corundum_block",
+  "cooling_time": 275
+}

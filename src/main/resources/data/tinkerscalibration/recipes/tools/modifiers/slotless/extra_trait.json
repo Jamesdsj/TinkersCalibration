@@ -1,0 +1,20 @@
+{
+  "type": "tinkerscalibration:extra_trait",
+  "inputs": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "tconstruct:knightmetal_shard"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:end_crystal"
+    },
+    {
+      "tag": "tconstruct:parts"
+    }
+  ]
+}

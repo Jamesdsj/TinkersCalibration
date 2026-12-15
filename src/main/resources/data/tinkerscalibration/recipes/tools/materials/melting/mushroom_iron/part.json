@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_melting",
+  "input":"tinkerscalibration:mushroom_iron",
+  "result": {
+    "fluid": "tconstruct:molten_pig_iron",
+    "amount": 90
+  },
+  "temperature": 800,
+  "byproducts": [
+    {
+      "fluid": "tconstruct:mushroom_stew",
+      "amount": 250
+    }
+  ]
+}

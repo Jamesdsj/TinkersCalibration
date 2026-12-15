@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "fluid": "tinkerscalibration:molteninertwitherium",
+      "amount": 90
+    },
+    {
+      "fluid": "tconstruct:liquid_soul",
+      "amount": 2000
+    }
+  ],
+  "result": {
+    "fluid": "tinkerscalibration:moltenwitherium",
+    "amount": 150
+  },
+  "temperature": 1490
+}

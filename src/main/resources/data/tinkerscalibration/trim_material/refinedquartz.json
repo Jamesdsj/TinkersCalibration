@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_refinedquartz",
+  "description": {
+    "color": "#E8E5D5",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.refinedquartz"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:refinedquartz",
+  "item_model_index": 1.0
+}

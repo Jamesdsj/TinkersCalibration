@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_immersedsilver",
+  "description": {
+    "color": "#87B5C6",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.immersedsilver"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:immersed_silver_ingot",
+  "item_model_index": 1.0
+}

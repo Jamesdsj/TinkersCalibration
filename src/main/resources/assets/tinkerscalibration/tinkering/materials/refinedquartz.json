@@ -1,0 +1,62 @@
+{
+  "fallbacks": [
+    "metal"
+  ],
+  "color": "E8E5D5",
+  "luminosity": 0,
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": [
+          {
+            "grey": 0,
+            "color": "FF4AEDD9"
+          },
+          {
+            "grey": 63,
+            "color": "FFD4CABA"
+          },
+          {
+            "grey": 102,
+            "color": "FFDDD4C6"
+          },
+          {
+            "grey": 140,
+            "color": "FFE5DFD6"
+          },
+          {
+            "grey": 178,
+            "color": "FFEAE5DE"
+          },
+          {
+            "grey": 216,
+            "color": "FFF7F5F2"
+          },
+          {
+            "grey": 255,
+            "color": "FFD5FFF6"
+          }
+        ]
+      }
+    },
+    "supported_stats": [
+      "tconstruct:head",
+      "tconstruct:handle",
+      "tconstruct:binding",
+      "tconstruct:repair_kit",
+      "tconstruct:armor_plating",
+      "tconstruct:plating_boots",
+      "tconstruct:plating_leggings",
+      "tconstruct:plating_chestplate",
+      "tconstruct:plating_helmet",
+      "tconstruct:plating_shield",
+      "tconstruct:maille",
+      "tconstruct:armor_maille",
+      "tconstruct:limb",
+      "tconstruct:grip"
+    ],
+    "ignore_material_stats": false
+  }
+}

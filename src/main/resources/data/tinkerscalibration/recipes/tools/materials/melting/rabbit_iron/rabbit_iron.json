@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tinkerscalibration:rabbit_iron_ingot"
+  },
+  "result": {
+    "fluid": "tconstruct:molten_pig_iron",
+    "amount": 90
+  },
+  "temperature": 800,
+  "time": 60,
+  "byproducts": [
+    {
+      "fluid": "tconstruct:rabbit_stew",
+      "amount": 250
+    }
+  ]
+}

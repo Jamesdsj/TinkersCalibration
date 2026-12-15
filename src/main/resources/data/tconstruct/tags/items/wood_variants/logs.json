@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#blue_skies:logs/lunar",
+      "required": false
+    },
+    {
+      "id": "#blue_skies:logs/cherry",
+      "required": false
+    },
+    {
+      "id": "#blue_skies:logs/starlit",
+      "required": false
+    },
+    {
+      "id": "#blue_skies:logs/maple",
+      "required": false
+    }
+  ]
+}

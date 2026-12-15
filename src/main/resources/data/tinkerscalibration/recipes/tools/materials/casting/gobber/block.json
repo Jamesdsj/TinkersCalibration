@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:casting_basin",
+  "conditions": [
+    {
+      "modid": "gobber2",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltengobber",
+    "amount": 810
+  },
+  "result": "gobber2:gobber_block",
+  "cooling_time": 160
+}

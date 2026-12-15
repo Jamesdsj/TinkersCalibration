@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltengravity",
+    "amount": 90
+  },
+  "result": "tinkerscalibration:gravity_ingot",
+  "cooling_time": 160
+}

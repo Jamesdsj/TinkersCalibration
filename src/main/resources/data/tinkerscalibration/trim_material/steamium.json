@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_steamium",
+  "description": {
+    "color": "#D5E3ED",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.steamium"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:steamium_ingot",
+  "item_model_index": 1.0
+}

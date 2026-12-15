@@ -1,0 +1,16 @@
+{
+  "default": [
+    {
+      "name": "tinkerscalibration:extra_trait",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:armor": [
+      {
+        "level": 1,
+        "name": "tinkerscalibration:extra_trait"
+      }
+    ]
+  }
+}

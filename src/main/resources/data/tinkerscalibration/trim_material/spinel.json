@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_spinel",
+  "description": {
+    "color": "#93161A",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.spinel"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:spinel",
+  "item_model_index": 1.0
+}

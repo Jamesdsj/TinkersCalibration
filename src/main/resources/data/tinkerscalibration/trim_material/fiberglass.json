@@ -1,0 +1,14 @@
+{
+  "asset_name": "tinkerscalibration_fiberglass",
+  "description": {
+    "color": "#99DDF6",
+    "translate": "trim_material.tconstruct.format",
+    "with": [
+      {
+        "translate": "material.tinkerscalibration.fiberglass"
+      }
+    ]
+  },
+  "ingredient": "tinkerscalibration:fiberglass",
+  "item_model_index": 1.0
+}

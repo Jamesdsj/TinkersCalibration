@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:ore_melting",
+  "rate": "metal",
+  "ingredient": {
+    "tag": "forge:raw_materials/chromium"
+  },
+  "result": {
+    "fluid": "tconstruct:molten_chromium",
+    "amount": 90
+  },
+  "temperature": 1080,
+  "time": 112
+}

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:casting_table",
+  "conditions": [
+    {
+      "modid": "projecte",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenredmatter",
+    "amount": 90
+  },
+  "result": "projecte:red_matter",
+  "cooling_time": 175
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenhothium",
+    "amount": 90
+  },
+  "temperature": 1070,
+  "output": "tinkerscalibration:hothium"
+}

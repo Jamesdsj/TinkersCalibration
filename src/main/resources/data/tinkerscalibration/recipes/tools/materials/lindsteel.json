@@ -1,0 +1,28 @@
+{
+  "type": "tconstruct:alloy",
+  "conditions": [
+    {
+      "modid": "tinkers_thinking",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "forge:molten_iron",
+      "amount": 180
+    },
+    {
+      "fluid": "tinkers_thinking:molten_ardite",
+      "amount": 90
+    },
+    {
+      "tag": "forge:molten_obsidian",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "fluid": "tinkerscalibration:moltenlindsteel",
+    "amount": 180
+  },
+  "temperature": 1200
+}

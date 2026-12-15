@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/nugget"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltentonium",
+    "amount": 10
+  },
+  "result": "tinkerscalibration:tonium_nugget",
+  "cooling_time": 40
+}

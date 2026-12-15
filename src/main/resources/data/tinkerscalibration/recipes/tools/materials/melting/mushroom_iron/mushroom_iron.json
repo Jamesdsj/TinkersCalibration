@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tinkerscalibration:mushroom_iron_ingot"
+  },
+  "result": {
+    "fluid": "tconstruct:molten_pig_iron",
+    "amount": 90
+  },
+  "temperature": 800,
+  "time": 60,
+  "byproducts": [
+    {
+      "fluid": "tconstruct:mushroom_stew",
+      "amount": 250
+    }
+  ]
+}
