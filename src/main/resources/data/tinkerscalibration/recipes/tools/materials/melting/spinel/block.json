@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tinkerscalibration:spinel_block"
+  },
+  "result": {
+    "fluid": "tinkerscalibration:moltenspinel",
+    "amount": 400
+  },
+  "temperature": 905,
+  "time": 80
+}

@@ -1,5 +1,6 @@
 {
   "type": "tconstruct:casting_table",
+  "cast_consumed": true,
   "conditions": [
     {
       "modid": "gobber2",
@@ -7,7 +8,7 @@
     }
   ],
   "cast": {
-    "tag": "tconstruct:casts/multi_use/nugget"
+    "tag": "tconstruct:casts/single_use/nugget"
   },
   "fluid": {
     "fluid": "tinkerscalibration:moltenmangobberslime",

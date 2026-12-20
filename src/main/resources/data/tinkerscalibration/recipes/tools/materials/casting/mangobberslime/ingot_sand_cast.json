@@ -1,5 +1,6 @@
 {
   "type": "tconstruct:casting_table",
+  "cast_consumed": true,
   "conditions": [
     {
       "modid": "gobber2",

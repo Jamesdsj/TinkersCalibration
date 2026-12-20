@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenmandite",
+    "amount": 810
+  },
+  "result": "tinkerscalibration:mandite_block",
+  "cooling_time": 275
+}

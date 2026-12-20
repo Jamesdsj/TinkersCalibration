@@ -6,7 +6,7 @@
       "type": "forge:mod_loaded"
     }
   ],
-  "input":"tinkerscalibration:nethergobber",
+  "input":"tinkerscalibration:gobbernether",
   "result": {
     "fluid": "tinkerscalibration:moltennethergobber",
     "amount": 90

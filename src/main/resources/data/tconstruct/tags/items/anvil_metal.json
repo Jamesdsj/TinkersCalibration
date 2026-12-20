@@ -6,6 +6,19 @@
     "tinkerscalibration:emperorslime_block",
     "tinkerscalibration:witherium_block",
     "tinkerscalibration:oraclium_block",
-    "tinkerscalibration:soulgold_block"
+    "tinkerscalibration:soulgold_block",
+    "tinkerscalibration:jazz_block",
+    "tinkerscalibration:mandite_block",
+    "tinkerscalibration:alumite_block",
+    "tinkerscalibration:chromium_block",
+    "tinkerscalibration:halleium_block",
+    "tinkerscalibration:hothium_block",
+    "tinkerscalibration:immersed_silver_block",
+    "tinkerscalibration:inert_witherium_block",
+    "tinkerscalibration:magiga_block",
+    "tinkerscalibration:steamium_block",
+    "tinkerscalibration:stellarium_block",
+    "tinkerscalibration:titanium_block",
+    "tinkerscalibration:tonium_block"
   ]
 }

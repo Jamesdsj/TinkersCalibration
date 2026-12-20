@@ -149,8 +149,8 @@ public class TinkersCalibrationItems {
     public static RegistryObject<Item> magiga_block = ITEMS.register("magiga_block", () -> registerItemBlock(TinkersCalibrationBlocks.magiga_block.get()));
     public static RegistryObject<Item> tonium_block = ITEMS.register("tonium_block", () -> registerItemBlock(TinkersCalibrationBlocks.tonium_block.get()));
     public static RegistryObject<Item> oraclium_block = ITEMS.register("oraclium_block", () -> registerItemBlock(TinkersCalibrationBlocks.oraclium_block.get()));
-    public static RegistryObject<Item> chromium_block = ITEMS.register("chromium_block", () -> registerItemBlock(TinkersCalibrationBlocks.oraclium_block.get()));
-    public static RegistryObject<Item> witherium_block = ITEMS.register("witherium_block", () -> registerItemBlock(TinkersCalibrationBlocks.chromium_block.get()));
+    public static RegistryObject<Item> chromium_block = ITEMS.register("chromium_block", () -> registerItemBlock(TinkersCalibrationBlocks.chromium_block.get()));
+    public static RegistryObject<Item> witherium_block = ITEMS.register("witherium_block", () -> registerItemBlock(TinkersCalibrationBlocks.witherium_block.get()));
     public static RegistryObject<Item> alumite_block = ITEMS.register("alumite_block", () -> registerItemBlock(TinkersCalibrationBlocks.alumite_block.get()));
     public static RegistryObject<Item> corundum_block = ITEMS.register("corundum_block", () -> registerItemBlock(TinkersCalibrationBlocks.corundum_block.get()));
     //public static RegistryObject<Item> pyrophyllite_block = ITEMS.register("pyrophyllite_block", () -> registerItemBlock(TinkersCalibrationBlocks.pyrophyllite_block.get()));
